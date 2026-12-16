@@ -1,0 +1,1345 @@
+Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+Parallel Configuration Cache is an incubating feature.
+Calculating task graph as configuration cache cannot be reused because the file system entry '../../opt/android-sdk/build-tools/36.0.0/aapt' has been created.
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :buildSrc:compilePluginsBlocks UP-TO-DATE
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :buildSrc:generateScriptPluginAdapters UP-TO-DATE
+> Task :buildSrc:compileKotlin UP-TO-DATE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :anki-common
+WARNING: The option setting 'android.experimental.enableTestFixturesKotlinSupport=true' is experimental.
+The current default is 'false'.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.newDsl=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Configure project :AnkiDroid
+WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+    android.newDsl=false
+to this project's gradle.properties file.
+For more information, see http://developer.android.com/build/r/new-dsl.
+
+To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+
+> Task :anki-common:clean
+> Task :api:clean
+> Task :baselineprofile:clean UP-TO-DATE
+> Task :common:clean
+> Task :compat:clean
+> Task :libanki:clean
+> Task :lint-rules:clean UP-TO-DATE
+> Task :note-editor:clean
+> Task :vbpd:clean
+> Task :widgets:clean
+> Task :common:android:clean
+> Task :common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :common:compileKotlin FROM-CACHE
+> Task :common:compileJava NO-SOURCE
+> Task :common:processResources NO-SOURCE
+> Task :common:classes UP-TO-DATE
+> Task :AnkiDroid:clean
+> Task :common:processTestFixturesResources NO-SOURCE
+> Task :anki-common:preBuild UP-TO-DATE
+> Task :anki-common:preDebugBuild UP-TO-DATE
+> Task :anki-common:generateDebugResources FROM-CACHE
+> Task :anki-common:packageDebugResources FROM-CACHE
+> Task :anki-common:processDebugNavigationResources FROM-CACHE
+> Task :common:jar
+> Task :anki-common:parseDebugLocalResources FROM-CACHE
+> Task :anki-common:generateDebugRFile FROM-CACHE
+> Task :compat:preBuild UP-TO-DATE
+> Task :compat:preDebugBuild UP-TO-DATE
+> Task :compat:generateDebugResources FROM-CACHE
+> Task :compat:packageDebugResources FROM-CACHE
+> Task :compat:processDebugNavigationResources FROM-CACHE
+> Task :compat:parseDebugLocalResources FROM-CACHE
+> Task :compat:generateDebugRFile FROM-CACHE
+> Task :common:compileTestFixturesKotlin FROM-CACHE
+> Task :common:compileTestFixturesJava NO-SOURCE
+> Task :common:testFixturesClasses UP-TO-DATE
+> Task :common:testFixturesJar
+> Task :compat:javaPreCompileDebug FROM-CACHE
+> Task :libanki:preBuild UP-TO-DATE
+> Task :libanki:preDebugBuild UP-TO-DATE
+> Task :libanki:generateDebugResources FROM-CACHE
+> Task :libanki:packageDebugResources FROM-CACHE
+> Task :libanki:processDebugNavigationResources FROM-CACHE
+> Task :libanki:parseDebugLocalResources FROM-CACHE
+> Task :libanki:generateDebugRFile FROM-CACHE
+> Task :compat:compileDebugKotlin FROM-CACHE
+> Task :compat:compileDebugJavaWithJavac NO-SOURCE
+> Task :libanki:compileDebugKotlin FROM-CACHE
+> Task :libanki:javaPreCompileDebug FROM-CACHE
+> Task :libanki:compileDebugJavaWithJavac NO-SOURCE
+> Task :compat:bundleLibCompileToJarDebug
+> Task :common:android:preBuild UP-TO-DATE
+> Task :libanki:bundleLibCompileToJarDebug
+> Task :common:android:preDebugBuild UP-TO-DATE
+> Task :anki-common:javaPreCompileDebug FROM-CACHE
+> Task :common:android:generateDebugResources FROM-CACHE
+> Task :common:android:processDebugNavigationResources FROM-CACHE
+> Task :common:android:javaPreCompileDebug FROM-CACHE
+> Task :anki-common:preDebugTestFixturesBuild UP-TO-DATE
+> Task :anki-common:javaPreCompileDebugTestFixtures FROM-CACHE
+> Task :AnkiDroid:installGitHook UP-TO-DATE
+> Task :AnkiDroid:preBuild UP-TO-DATE
+> Task :AnkiDroid:prePlayDebugBuild UP-TO-DATE
+> Task :common:android:packageDebugResources FROM-CACHE
+> Task :common:android:parseDebugLocalResources FROM-CACHE
+> Task :common:android:generateDebugRFile FROM-CACHE
+> Task :common:android:compileDebugKotlin FROM-CACHE
+> Task :common:android:compileDebugJavaWithJavac NO-SOURCE
+> Task :common:android:bundleLibCompileToJarDebug
+> Task :AnkiDroid:compilePlayDebugAidl FROM-CACHE
+> Task :anki-common:compileDebugKotlin FROM-CACHE
+> Task :anki-common:compileDebugJavaWithJavac NO-SOURCE
+> Task :anki-common:bundleLibRuntimeToJarDebug
+> Task :AnkiDroid:dataBindingMergeDependencyArtifactsPlayDebug
+> Task :anki-common:bundleLibCompileToJarDebug
+> Task :anki-common:processDebugJavaRes
+> Task :AnkiDroid:generatePlayDebugResValues FROM-CACHE
+> Task :AnkiDroid:generatePlayDebugResources FROM-CACHE
+> Task :api:preBuild UP-TO-DATE
+> Task :api:preDebugBuild UP-TO-DATE
+> Task :api:generateDebugResources FROM-CACHE
+> Task :api:packageDebugResources FROM-CACHE
+> Task :note-editor:preBuild UP-TO-DATE
+> Task :note-editor:preDebugBuild UP-TO-DATE
+> Task :note-editor:generateDebugResources FROM-CACHE
+> Task :anki-common:compileDebugTestFixturesKotlin FROM-CACHE
+> Task :anki-common:compileDebugTestFixturesJavaWithJavac NO-SOURCE
+> Task :note-editor:packageDebugResources FROM-CACHE
+> Task :anki-common:bundleLibRuntimeToJarDebugTestFixtures
+> Task :vbpd:preBuild UP-TO-DATE
+> Task :vbpd:preDebugBuild UP-TO-DATE
+> Task :vbpd:generateDebugResources FROM-CACHE
+> Task :anki-common:processDebugTestFixturesJavaRes
+> Task :widgets:preBuild UP-TO-DATE
+> Task :widgets:preDebugBuild UP-TO-DATE
+> Task :vbpd:packageDebugResources FROM-CACHE
+> Task :widgets:generateDebugResources FROM-CACHE
+> Task :api:processDebugNavigationResources FROM-CACHE
+> Task :note-editor:processDebugNavigationResources FROM-CACHE
+> Task :vbpd:processDebugNavigationResources FROM-CACHE
+> Task :widgets:processDebugNavigationResources FROM-CACHE
+> Task :AnkiDroid:packagePlayDebugResources FROM-CACHE
+> Task :widgets:packageDebugResources FROM-CACHE
+> Task :AnkiDroid:processPlayDebugNavigationResources FROM-CACHE
+> Task :AnkiDroid:parsePlayDebugLocalResources FROM-CACHE
+> Task :api:parseDebugLocalResources FROM-CACHE
+> Task :api:generateDebugRFile FROM-CACHE
+> Task :note-editor:parseDebugLocalResources FROM-CACHE
+> Task :note-editor:generateDebugRFile FROM-CACHE
+> Task :vbpd:dataBindingMergeDependencyArtifactsDebug
+> Task :vbpd:parseDebugLocalResources FROM-CACHE
+> Task :vbpd:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :vbpd:generateDebugRFile FROM-CACHE
+> Task :widgets:dataBindingMergeDependencyArtifactsDebug
+> Task :widgets:parseDebugLocalResources FROM-CACHE
+> Task :AnkiDroid:mergePlayDebugResources FROM-CACHE
+> Task :widgets:generateDebugRFile FROM-CACHE
+> Task :AnkiDroid:generatePlayDebugBuildConfig
+> Task :AnkiDroid:generatePlayDebugRFile FROM-CACHE
+> Task :api:generateDebugBuildConfig FROM-CACHE
+> Task :widgets:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :api:compileDebugKotlin FROM-CACHE
+> Task :api:javaPreCompileDebug FROM-CACHE
+> Task :api:compileDebugJavaWithJavac FROM-CACHE
+> Task :api:bundleLibCompileToJarDebug
+> Task :note-editor:compileDebugKotlin FROM-CACHE
+> Task :note-editor:javaPreCompileDebug FROM-CACHE
+> Task :note-editor:compileDebugJavaWithJavac NO-SOURCE
+> Task :note-editor:bundleLibCompileToJarDebug
+> Task :AnkiDroid:dataBindingGenBaseClassesPlayDebug FROM-CACHE
+> Task :vbpd:javaPreCompileDebug FROM-CACHE
+> Task :vbpd:compileDebugKotlin FROM-CACHE
+> Task :vbpd:compileDebugJavaWithJavac NO-SOURCE
+> Task :vbpd:bundleLibCompileToJarDebug
+> Task :widgets:javaPreCompileDebug FROM-CACHE
+> Task :AnkiDroid:javaPreCompilePlayDebug FROM-CACHE
+> Task :anki-common:mapDebugSourceSetPaths
+> Task :anki-common:compileDebugLibraryResources FROM-CACHE
+> Task :anki-common:writeDebugAarMetadata
+> Task :api:writeDebugAarMetadata
+> Task :compat:writeDebugAarMetadata
+> Task :libanki:writeDebugAarMetadata
+> Task :widgets:compileDebugKotlin FROM-CACHE
+> Task :note-editor:writeDebugAarMetadata
+> Task :vbpd:writeDebugAarMetadata
+> Task :widgets:compileDebugJavaWithJavac FROM-CACHE
+> Task :widgets:writeDebugAarMetadata
+> Task :common:android:writeDebugAarMetadata
+> Task :widgets:bundleLibCompileToJarDebug
+> Task :AnkiDroid:checkPlayDebugAarMetadata
+> Task :AnkiDroid:mapPlayDebugSourceSetPaths
+> Task :AnkiDroid:compilePlayDebugNavigationResources FROM-CACHE
+> Task :AnkiDroid:createPlayDebugCompatibleScreenManifests
+> Task :anki-common:extractDeepLinksDebug FROM-CACHE
+> Task :anki-common:processDebugManifest FROM-CACHE
+> Task :AnkiDroid:extractDeepLinksPlayDebug FROM-CACHE
+> Task :api:extractDeepLinksDebug FROM-CACHE
+> Task :api:processDebugManifest FROM-CACHE
+> Task :compat:extractDeepLinksDebug FROM-CACHE
+> Task :compat:processDebugManifest FROM-CACHE
+> Task :libanki:extractDeepLinksDebug FROM-CACHE
+> Task :libanki:processDebugManifest FROM-CACHE
+> Task :note-editor:extractDeepLinksDebug FROM-CACHE
+> Task :note-editor:processDebugManifest FROM-CACHE
+> Task :vbpd:extractDeepLinksDebug FROM-CACHE
+> Task :vbpd:processDebugManifest FROM-CACHE
+> Task :widgets:extractDeepLinksDebug FROM-CACHE
+> Task :widgets:processDebugManifest FROM-CACHE
+> Task :common:android:extractDeepLinksDebug FROM-CACHE
+> Task :common:android:processDebugManifest FROM-CACHE
+> Task :AnkiDroid:processPlayDebugMainManifest FROM-CACHE
+> Task :AnkiDroid:processPlayDebugManifest FROM-CACHE
+> Task :AnkiDroid:processPlayDebugManifestForPackage FROM-CACHE
+> Task :api:mapDebugSourceSetPaths
+> Task :api:compileDebugLibraryResources FROM-CACHE
+> Task :compat:mapDebugSourceSetPaths
+> Task :compat:compileDebugLibraryResources FROM-CACHE
+> Task :libanki:mapDebugSourceSetPaths
+> Task :libanki:compileDebugLibraryResources FROM-CACHE
+> Task :note-editor:mapDebugSourceSetPaths
+> Task :note-editor:compileDebugLibraryResources FROM-CACHE
+> Task :vbpd:mapDebugSourceSetPaths
+> Task :vbpd:compileDebugLibraryResources FROM-CACHE
+> Task :widgets:mapDebugSourceSetPaths
+> Task :widgets:compileDebugLibraryResources FROM-CACHE
+> Task :common:android:mapDebugSourceSetPaths
+> Task :common:android:compileDebugLibraryResources FROM-CACHE
+> Task :AnkiDroid:processPlayDebugResources FROM-CACHE
+> Task :AnkiDroid:prePlayDebugTestFixturesBuild UP-TO-DATE
+> Task :AnkiDroid:javaPreCompilePlayDebugTestFixtures FROM-CACHE
+> Task :anki-common:bundleLibCompileToJarDebugTestFixtures
+> Task :AnkiDroid:prePlayDebugUnitTestBuild UP-TO-DATE
+> Task :compat:preDebugTestFixturesBuild UP-TO-DATE
+> Task :compat:compileDebugTestFixturesKotlin FROM-CACHE
+> Task :compat:javaPreCompileDebugTestFixtures FROM-CACHE
+> Task :compat:compileDebugTestFixturesJavaWithJavac NO-SOURCE
+> Task :compat:bundleLibCompileToJarDebugTestFixtures
+> Task :libanki:preDebugTestFixturesBuild UP-TO-DATE
+> Task :libanki:compileDebugTestFixturesKotlin FROM-CACHE
+> Task :libanki:javaPreCompileDebugTestFixtures FROM-CACHE
+> Task :libanki:compileDebugTestFixturesJavaWithJavac NO-SOURCE
+> Task :libanki:bundleLibCompileToJarDebugTestFixtures
+> Task :common:android:preDebugTestFixturesBuild UP-TO-DATE
+> Task :common:android:compileDebugTestFixturesKotlin FROM-CACHE
+> Task :common:android:javaPreCompileDebugTestFixtures FROM-CACHE
+> Task :common:android:compileDebugTestFixturesJavaWithJavac NO-SOURCE
+> Task :common:android:bundleLibCompileToJarDebugTestFixtures
+> Task :AnkiDroid:javaPreCompilePlayDebugUnitTest FROM-CACHE
+> Task :anki-common:generateDebugAssets UP-TO-DATE
+> Task :anki-common:mergeDebugAssets
+> Task :AnkiDroid:generatePlayDebugAssets UP-TO-DATE
+> Task :api:generateDebugAssets UP-TO-DATE
+> Task :api:mergeDebugAssets
+> Task :compat:generateDebugAssets UP-TO-DATE
+> Task :compat:mergeDebugAssets
+> Task :libanki:generateDebugAssets UP-TO-DATE
+> Task :libanki:mergeDebugAssets
+> Task :note-editor:generateDebugAssets UP-TO-DATE
+> Task :note-editor:mergeDebugAssets
+> Task :vbpd:generateDebugAssets UP-TO-DATE
+> Task :vbpd:mergeDebugAssets
+> Task :widgets:generateDebugAssets UP-TO-DATE
+> Task :widgets:mergeDebugAssets
+> Task :common:android:generateDebugAssets UP-TO-DATE
+> Task :common:android:mergeDebugAssets
+> Task :AnkiDroid:mergePlayDebugAssets
+> Task :AnkiDroid:packagePlayDebugUnitTestForUnitTest
+> Task :anki-common:processDebugTestFixturesManifest FROM-CACHE
+> Task :AnkiDroid:processPlayDebugTestFixturesManifest FROM-CACHE
+> Task :compat:processDebugTestFixturesManifest FROM-CACHE
+> Task :libanki:processDebugTestFixturesManifest FROM-CACHE
+> Task :common:android:processDebugTestFixturesManifest FROM-CACHE
+
+> Task :AnkiDroid:mergePlayDebugUnitTestManifest
+/home/Anki-Android/AnkiDroid/build/intermediates/tmp/manifest/test/play/debug/tempFile2ProcessTestManifest8683311362383445704.xml:14:5-17:31 Warning:
+	uses-permission#android.permission.MANAGE_EXTERNAL_STORAGE was tagged at tempFile2ProcessTestManifest8683311362383445704.xml:14 to remove other declarations but no other declaration present
+/home/Anki-Android/AnkiDroid/build/intermediates/tmp/manifest/test/play/debug/tempFile2ProcessTestManifest8683311362383445704.xml:23:5-25:31 Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at tempFile2ProcessTestManifest8683311362383445704.xml:23 to remove other declarations but no other declaration present
+/home/Anki-Android/AnkiDroid/build/intermediates/tmp/manifest/test/play/debug/tempFile2ProcessTestManifest8683311362383445704.xml Warning:
+	provider#org.acra.attachment.AcraContentProvider@android:authorities was tagged at tempFile2ProcessTestManifest8683311362383445704.xml:0 to replace other declarations but no other declaration present
+
+> Task :AnkiDroid:processPlayDebugUnitTestManifest
+> Task :AnkiDroid:generatePlayDebugUnitTestConfig
+> Task :AnkiDroid:generatePlayDebugJacocoPropertiesFile
+> Task :AnkiDroid:robolectricSdkDownload FROM-CACHE
+> Task :api:bundleLibRuntimeToJarDebug
+> Task :api:processDebugJavaRes
+> Task :compat:bundleLibRuntimeToJarDebug
+> Task :compat:bundleLibRuntimeToJarDebugTestFixtures
+> Task :compat:processDebugJavaRes
+> Task :compat:processDebugTestFixturesJavaRes
+> Task :libanki:bundleLibRuntimeToJarDebug
+> Task :libanki:bundleLibRuntimeToJarDebugTestFixtures
+> Task :libanki:processDebugJavaRes
+> Task :libanki:processDebugTestFixturesJavaRes
+> Task :note-editor:bundleLibRuntimeToJarDebug
+> Task :note-editor:processDebugJavaRes
+> Task :vbpd:bundleLibRuntimeToJarDebug
+> Task :vbpd:processDebugJavaRes
+> Task :widgets:bundleLibRuntimeToJarDebug
+> Task :widgets:processDebugJavaRes
+> Task :common:android:bundleLibRuntimeToJarDebug
+> Task :common:android:bundleLibRuntimeToJarDebugTestFixtures
+> Task :common:android:processDebugJavaRes
+> Task :common:android:processDebugTestFixturesJavaRes
+> Task :api:preDebugUnitTestBuild UP-TO-DATE
+> Task :api:checkDebugUnitTestAarMetadata
+> Task :api:mapDebugUnitTestSourceSetPaths
+> Task :api:generateDebugUnitTestResources FROM-CACHE
+> Task :api:mergeDebugUnitTestResources FROM-CACHE
+> Task :api:mergeDebugUnitTestManifest
+> Task :api:processDebugUnitTestManifest
+> Task :api:processDebugUnitTestResources FROM-CACHE
+> Task :api:compileDebugUnitTestKotlin FROM-CACHE
+> Task :api:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :api:compileDebugUnitTestJavaWithJavac FROM-CACHE
+> Task :api:generateDebugUnitTestAssets UP-TO-DATE
+> Task :api:mergeDebugUnitTestAssets
+> Task :api:packageDebugUnitTestForUnitTest
+> Task :api:generateDebugUnitTestConfig
+> Task :api:processDebugUnitTestJavaRes
+> Task :AnkiDroid:compilePlayDebugKotlin
+> Task :api:testDebugUnitTest
+> Task :common:compileTestKotlin FROM-CACHE
+> Task :common:compileTestJava NO-SOURCE
+> Task :common:processTestResources NO-SOURCE
+> Task :common:testClasses UP-TO-DATE
+> Task :common:test
+> Task :compat:preDebugUnitTestBuild UP-TO-DATE
+> Task :compat:writeDebugTestFixturesAarMetadata
+> Task :compat:checkDebugUnitTestAarMetadata
+> Task :compat:mapDebugUnitTestSourceSetPaths
+> Task :compat:generateDebugTestFixturesEmptyResourceFiles
+> Task :compat:generateDebugUnitTestResources FROM-CACHE
+> Task :compat:mergeDebugUnitTestResources FROM-CACHE
+> Task :compat:mergeDebugUnitTestManifest
+> Task :compat:processDebugUnitTestManifest
+> Task :compat:processDebugUnitTestResources FROM-CACHE
+> Task :compat:compileDebugUnitTestKotlin FROM-CACHE
+> Task :compat:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :compat:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :compat:generateDebugUnitTestAssets UP-TO-DATE
+> Task :compat:generateDebugTestFixturesAssets UP-TO-DATE
+> Task :compat:mergeDebugTestFixturesAssets
+> Task :compat:mergeDebugUnitTestAssets
+> Task :compat:packageDebugUnitTestForUnitTest
+> Task :compat:generateDebugUnitTestConfig
+> Task :compat:processDebugUnitTestJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :compat:testDebugUnitTest
+> Task :libanki:preDebugUnitTestBuild UP-TO-DATE
+> Task :libanki:writeDebugTestFixturesAarMetadata
+> Task :libanki:checkDebugUnitTestAarMetadata
+> Task :libanki:mapDebugUnitTestSourceSetPaths
+> Task :libanki:generateDebugTestFixturesEmptyResourceFiles
+> Task :libanki:generateDebugUnitTestResources FROM-CACHE
+> Task :libanki:mergeDebugUnitTestResources FROM-CACHE
+> Task :libanki:mergeDebugUnitTestManifest
+> Task :libanki:processDebugUnitTestManifest
+> Task :libanki:processDebugUnitTestResources FROM-CACHE
+> Task :libanki:compileDebugUnitTestKotlin FROM-CACHE
+> Task :libanki:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :libanki:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :libanki:generateDebugUnitTestAssets UP-TO-DATE
+> Task :libanki:generateDebugTestFixturesAssets UP-TO-DATE
+> Task :libanki:mergeDebugTestFixturesAssets
+> Task :libanki:mergeDebugUnitTestAssets
+> Task :libanki:packageDebugUnitTestForUnitTest
+> Task :libanki:generateDebugUnitTestConfig
+> Task :libanki:processDebugUnitTestJavaRes
+
+> Task :libanki:testDebugUnitTest
+
+CollectionTest > test_fieldChecksum SKIPPED
+
+CollectionTest > test_furigana SKIPPED
+
+SchedulerTest > test_initial_repeat SKIPPED
+
+SchedulerTest > test_overdue_lapseV2 SKIPPED
+
+> Task :common:android:preDebugUnitTestBuild UP-TO-DATE
+> Task :common:android:writeDebugTestFixturesAarMetadata
+> Task :common:android:checkDebugUnitTestAarMetadata
+> Task :common:android:mapDebugUnitTestSourceSetPaths
+> Task :common:android:generateDebugTestFixturesEmptyResourceFiles
+> Task :common:android:generateDebugUnitTestResources FROM-CACHE
+> Task :common:android:mergeDebugUnitTestResources FROM-CACHE
+> Task :common:android:mergeDebugUnitTestManifest
+> Task :common:android:processDebugUnitTestManifest
+> Task :common:android:processDebugUnitTestResources FROM-CACHE
+> Task :common:android:compileDebugUnitTestKotlin FROM-CACHE
+> Task :common:android:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :common:android:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :common:android:generateDebugUnitTestAssets UP-TO-DATE
+> Task :common:android:generateDebugTestFixturesAssets UP-TO-DATE
+> Task :common:android:mergeDebugTestFixturesAssets
+> Task :common:android:mergeDebugUnitTestAssets
+> Task :common:android:packageDebugUnitTestForUnitTest
+> Task :common:android:generateDebugUnitTestConfig
+> Task :common:android:processDebugUnitTestJavaRes
+> Task :common:android:testDebugUnitTest
+
+> Task :AnkiDroid:compilePlayDebugJavaWithJavac
+Note: /home/Anki-Android/AnkiDroid/build/generated/aidl_source_output_dir/playDebug/out/android/content/pm/IPackageStatsObserver.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :AnkiDroid:bundlePlayDebugClassesToRuntimeJar
+> Task :AnkiDroid:bundlePlayDebugClassesToCompileJar
+> Task :AnkiDroid:processPlayDebugJavaRes
+> Task :AnkiDroid:compilePlayDebugTestFixturesKotlin
+> Task :AnkiDroid:compilePlayDebugTestFixturesJavaWithJavac NO-SOURCE
+> Task :AnkiDroid:bundleLibRuntimeToJarPlayDebugTestFixtures
+> Task :AnkiDroid:processPlayDebugTestFixturesJavaRes
+> Task :AnkiDroid:bundleLibCompileToJarPlayDebugTestFixtures
+> Task :AnkiDroid:compilePlayDebugUnitTestKotlin
+> Task :AnkiDroid:compilePlayDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :AnkiDroid:processPlayDebugUnitTestJavaRes
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+AbstractFlashcardViewerTest > typedLanguageIsSet SKIPPED
+
+AbstractFlashcardViewerTest > noAutomaticAnswerAfterRenderProcessGoneAndPaused_issue9632 SKIPPED
+
+ActivityStartupUnderBackupTest > [PreferencesActivity] > activityHandlesRestoreBackup[PreferencesActivity] SKIPPED
+
+ActivityStartupUnderBackupTest > [SingleFragmentActivity] > activityHandlesRestoreBackup[SingleFragmentActivity] SKIPPED
+
+ActivityStartupUnderBackupTest > [InstantNoteEditorActivity] > activityHandlesRestoreBackup[InstantNoteEditorActivity] SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[IntentHandler] SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[IntentHandler2] SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[PreferencesActivity] SKIPPED
+
+CardBrowserTest > FindReplace - replaces text as expected when set to match case SKIPPED
+
+CardBrowserTest > deck id is remembered - issue 15072 SKIPPED
+
+CardBrowserTest > initial value is correct column SKIPPED
+
+CardBrowserTest > options menu - new ui - preview is first if results SKIPPED
+
+CardBrowserTest > checkCardsNotesMode SKIPPED
+
+CardBrowserTest > FindReplace - replaces text in all fields of selected note if 'All fields' is selected SKIPPED
+
+CardBrowserTest > dataUpdatesAfterUndoReposition SKIPPED
+
+CardBrowserTest > FindReplace - replaces text of tags as expected if 'Tags' is selected SKIPPED
+
+CardBrowserTest > FindReplace - replaces text in all notes if 'Only in selected notes' is unchecked SKIPPED
+
+CardBrowserTest > column text is updated - cardsOrNotes and column change SKIPPED
+
+CardBrowserTest > FindReplace - replaces text based on regular expression SKIPPED
+
+CardBrowserTest > FindReplace - replaces text only for the field in the selected note SKIPPED
+
+CardBrowserTest > flagsAreShownInBigDecksTest SKIPPED
+
+CardBrowserTest > selectionsAreCorrectWhenNonExistingCardIsRemoved SKIPPED
+
+CardBrowserTest > column titles update when moving to notes mode SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[SingleFragmentActivity] SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[ConfigAwareSingleFragmentActivity] SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[CardViewerActivity] SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[MultimediaActivity] SKIPPED
+
+AllActivitiesRecreationTest > activity is recreated from its saved state[AccountActivity] SKIPPED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+DeckPickerMaintenanceConfirmationTest > [normal, mediaCheck=true] > database check without a storage warning starts immediately[normal, mediaCheck=true] SKIPPED
+
+DeckPickerMaintenanceConfirmationTest > [xlarge, mediaCheck=true] > database check without a storage warning starts immediately[xlarge, mediaCheck=true] SKIPPED
+
+DeckPickerOnDiskTest > [0] > corruptVersion16CollectionShowsDatabaseError[0] SKIPPED
+
+DeckPickerOnDiskTest > [1] > corruptVersion16CollectionShowsDatabaseError[1] SKIPPED
+
+DeckPickerTest > [0] > databaseLockedNoPermissionIntegrationTest[0] SKIPPED
+
+DeckPickerTest > [0] > description wrapping is restored after releasing or cancelling divider drag[0] SKIPPED
+
+DeckPickerTest > [0] > returning from reminders restores scroll only for the same deck[0] SKIPPED
+
+DeckPickerTest > [0] > checkDisplayOfStudyOptionsOnTablet[0] SKIPPED
+
+DeckPickerTest > [0] > study options follows the selected deck[0] SKIPPED
+
+DeckPickerTest > [0] > study options updates after reloading deck counts[0] SKIPPED
+
+DeckPickerTest > [0] > cancelling sync conflict after reload returns to reminders[0] SKIPPED
+
+DeckPickerTest > [0] > ContextMenu unburied cards when selecting UNBURY[0] SKIPPED
+
+DeckPickerTest > [0] > restored study options associates saved scroll with its deck[0] SKIPPED
+
+DeckPickerTest > [0] > reminder toolbar returns to study options after reload[0] SKIPPED
+
+DeckPickerTest > [0] > deck reload preserves reminder panel and its dialog[0] SKIPPED
+
+DeckPickerTest > [0] > bottom navigation features are disabled on tablets[0] SKIPPED
+
+DeckPickerTest > [0] > restored study options fragment is pruned when recreated into single pane[0] SKIPPED
+
+DeckPickerTest > [0] > returning from reminders does not accumulate study options subscriptions[0] SKIPPED
+
+IntentSyncTest > sync intent respects metered connection policy FAILED
+    java.lang.AssertionError: sync must not open a confirmation dialog
+    Expected: sameInstance(<androidx.appcompat.app.AlertDialog@132c5de5>)
+         but: was <androidx.appcompat.app.AlertDialog@58e3b0ed>
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+        at com.ichi2.anki.IntentSyncTest$sync intent respects metered connection policy$1.invokeSuspend(IntentSyncTest.kt:77)
+        at com.ichi2.anki.IntentSyncTest$sync intent respects metered connection policy$1.invoke(IntentSyncTest.kt)
+        at com.ichi2.anki.IntentSyncTest$sync intent respects metered connection policy$1.invoke(IntentSyncTest.kt)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invokeSuspend(DeckPickerTest.kt:2048)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invoke(DeckPickerTest.kt)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invoke(DeckPickerTest.kt)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.DeckPickerTestKt.deckPicker(DeckPickerTest.kt:2040)
+        at com.ichi2.anki.DeckPickerTestKt.deckPicker$default(DeckPickerTest.kt:2035)
+        at com.ichi2.anki.IntentSyncTest.sync intent respects metered connection policy(IntentSyncTest.kt:67)
+
+DeckPickerTest > [0] > selecting another deck closes reminders and clears pane navigation history[0] SKIPPED
+
+IntentSyncTest > sync intent schedules collection and media independently of the finishing activity FAILED
+    java.lang.AssertionError: Verification failed: call 1 of 1: Companion(object Companion).start(eq(com.ichi2.anki.DeckPicker@33b387b1), matcher<SyncAuth>(), eq(true))) was not called
+        at io.mockk.impl.recording.states.VerifyingState.failIfNotPassed(VerifyingState.kt:65)
+        at io.mockk.impl.recording.states.VerifyingState.recordingDone(VerifyingState.kt:39)
+        at io.mockk.impl.recording.CommonCallRecorder.done(CommonCallRecorder.kt:50)
+        at io.mockk.impl.eval.RecordedBlockEvaluator.record(RecordedBlockEvaluator.kt:63)
+        at io.mockk.impl.eval.VerifyBlockEvaluator.verify(VerifyBlockEvaluator.kt:32)
+        at io.mockk.MockKDsl.internalVerify(API.kt:128)
+        at io.mockk.MockKKt.verify(MockK.kt:240)
+        at io.mockk.MockKKt.verify$default(MockK.kt:230)
+        at com.ichi2.anki.IntentSyncTest$sync intent schedules collection and media independently of the finishing activity$1.invokeSuspend(IntentSyncTest.kt:50)
+        at com.ichi2.anki.IntentSyncTest$sync intent schedules collection and media independently of the finishing activity$1.invoke(IntentSyncTest.kt)
+        at com.ichi2.anki.IntentSyncTest$sync intent schedules collection and media independently of the finishing activity$1.invoke(IntentSyncTest.kt)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invokeSuspend(DeckPickerTest.kt:2048)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invoke(DeckPickerTest.kt)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invoke(DeckPickerTest.kt)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.DeckPickerTestKt.deckPicker(DeckPickerTest.kt:2040)
+        at com.ichi2.anki.DeckPickerTestKt.deckPicker$default(DeckPickerTest.kt:2035)
+        at com.ichi2.anki.IntentSyncTest.sync intent schedules collection and media independently of the finishing activity(IntentSyncTest.kt:42)
+
+DeckPickerTest > [1] > databaseLockedNoPermissionIntegrationTest[1] SKIPPED
+
+IntentSyncTest > sync intent respects disabled media sync FAILED
+    java.lang.AssertionError: Verification failed: call 1 of 1: Companion(object Companion).start(eq(com.ichi2.anki.DeckPicker@353cbd8e), any<SyncAuth>(), eq(false))) was not called
+        at io.mockk.impl.recording.states.VerifyingState.failIfNotPassed(VerifyingState.kt:65)
+        at io.mockk.impl.recording.states.VerifyingState.recordingDone(VerifyingState.kt:39)
+        at io.mockk.impl.recording.CommonCallRecorder.done(CommonCallRecorder.kt:50)
+        at io.mockk.impl.eval.RecordedBlockEvaluator.record(RecordedBlockEvaluator.kt:63)
+        at io.mockk.impl.eval.VerifyBlockEvaluator.verify(VerifyBlockEvaluator.kt:32)
+        at io.mockk.MockKDsl.internalVerify(API.kt:128)
+        at io.mockk.MockKKt.verify(MockK.kt:240)
+        at io.mockk.MockKKt.verify$default(MockK.kt:230)
+        at com.ichi2.anki.IntentSyncTest$sync intent respects disabled media sync$1.invokeSuspend(IntentSyncTest.kt:62)
+        at com.ichi2.anki.IntentSyncTest$sync intent respects disabled media sync$1.invoke(IntentSyncTest.kt)
+        at com.ichi2.anki.IntentSyncTest$sync intent respects disabled media sync$1.invoke(IntentSyncTest.kt)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invokeSuspend(DeckPickerTest.kt:2048)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invoke(DeckPickerTest.kt)
+        at com.ichi2.anki.DeckPickerTestKt$deckPicker$1.invoke(DeckPickerTest.kt)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.DeckPickerTestKt.deckPicker(DeckPickerTest.kt:2040)
+        at com.ichi2.anki.DeckPickerTestKt.deckPicker$default(DeckPickerTest.kt:2035)
+        at com.ichi2.anki.IntentSyncTest.sync intent respects disabled media sync(IntentSyncTest.kt:55)
+
+DeckPickerTest > [1] > bottom navigation exposes a long title as a tooltip[1] SKIPPED
+
+DeckPickerTest > [1] > embedded card browser updates selected row count after deselection[1] SKIPPED
+
+DeckPickerTest > [1] > Alt number shortcuts navigate between bottom navigation destinations[1] SKIPPED
+
+DeckPickerTest > [1] > bottom navigation has correct labels[1] SKIPPED
+
+DeckPickerTest > [1] > bottom navigation shortcuts are registered in keyboard shortcut help[1] SKIPPED
+
+DeckPickerTest > [1] > long pressed deck is highlighted on phones[1] SKIPPED
+
+DeckPickerTest > [1] > ContextMenu unburied cards when selecting UNBURY[1] SKIPPED
+
+DeckPickerTest > [1] > embedded card browser accounts for system bar insets[1] SKIPPED
+
+DeckPickerTest > [1] > bottom navigation supports the public card browser[1] SKIPPED
+
+DeckPickerTest > [1] > bottom navigation follows the single pane layout on large screens[1] SKIPPED
+
+DeckPickerTest > [1] > embedded card browser can select all decks[1] SKIPPED
+
+FragmentCoroutineLifecycleTest > [AppearanceSettings] > removed before startup coroutines execute[AppearanceSettings] SKIPPED
+
+FragmentCoroutineLifecycleTest > [GeneralSettings] > removed before startup coroutines execute[GeneralSettings] SKIPPED
+
+FragmentCoroutineLifecycleTest > [ReviewerOptions] > removed before startup coroutines execute[ReviewerOptions] SKIPPED
+
+FragmentCoroutineLifecycleTest > [ReviewingSettings] > removed before startup coroutines execute[ReviewingSettings] SKIPPED
+
+FragmentCoroutineLifecycleTest > [ScheduleReminders] > view destroyed before startup coroutines execute[ScheduleReminders] SKIPPED
+
+FragmentCoroutineLifecycleTest > [ScheduleReminders] > removed before startup coroutines execute[ScheduleReminders] SKIPPED
+
+FragmentCoroutineLifecycleTest > [FilteredDeckOptions] > view destroyed before startup coroutines execute[FilteredDeckOptions] SKIPPED
+
+FragmentCoroutineLifecycleTest > [FilteredDeckOptions] > view recreated before startup coroutines execute[FilteredDeckOptions] SKIPPED
+
+FragmentCoroutineLifecycleTest > [FilteredDeckOptions] > removed before startup coroutines execute[FilteredDeckOptions] SKIPPED
+
+FragmentCoroutineLifecycleTest > [MediaCheck] > view destroyed before startup coroutines execute[MediaCheck] SKIPPED
+
+FragmentCoroutineLifecycleTest > [MediaCheck] > removed before startup coroutines execute[MediaCheck] SKIPPED
+
+FragmentCoroutineLifecycleTest > [ManageSpace] > removed before startup coroutines execute[ManageSpace] SKIPPED
+
+FragmentCoroutineLifecycleTest > [ChangeNoteType] > removed before startup coroutines execute[ChangeNoteType] SKIPPED
+
+FragmentCoroutineLifecycleTest > [CustomStudy] > view destroyed before startup coroutines execute[CustomStudy] SKIPPED
+
+FragmentCoroutineLifecycleTest > [CustomStudy] > view recreated before startup coroutines execute[CustomStudy] SKIPPED
+
+FragmentCoroutineLifecycleTest > [AddReminder] > view destroyed before startup coroutines execute[AddReminder] SKIPPED
+
+FragmentCoroutineLifecycleTest > [AddReminder] > view recreated before startup coroutines execute[AddReminder] SKIPPED
+
+FragmentCoroutineLifecycleTest > [AddReminder] > removed before startup coroutines execute[AddReminder] SKIPPED
+
+FragmentCoroutineLifecycleTest > [BrowserColumns] > view destroyed before startup coroutines execute[BrowserColumns] SKIPPED
+
+FragmentCoroutineLifecycleTest > [BrowserColumns] > removed before startup coroutines execute[BrowserColumns] SKIPPED
+
+IntentSyncWorkTest > sync intent checks foreground sync after the work query completes FAILED
+    org.gradle.internal.exceptions.DefaultMultiCauseException: Multiple Failures (2 failures)
+    	io.mockk.MockKException: no answer found for WorkManager(#1).cancelUniqueWork(sync) among the configured answers: (WorkManager(#1).getWorkInfosForUniqueWorkFlow(eq(sync))))
+    	java.lang.AssertionError: Robolectric leftover activities after test "sync intent checks foreground sync after the work query completes": [com.ichi2.anki.IntentHandler]. Close ActivityControllers in the test that created them (saveControllerForCleanup / ActivityController.use / close). Retained AppCompat delegates can recreate activities on later night-mode changes.
+        at app//org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+        at app//org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+        at app//org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+        at app//org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+        at app//org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+        at java.base@21.0.11/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+        at java.base@21.0.11/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+        at java.base@21.0.11/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@21.0.11/java.lang.Thread.run(Thread.java:1583)
+
+        Caused by:
+        io.mockk.MockKException: no answer found for WorkManager(#1).cancelUniqueWork(sync) among the configured answers: (WorkManager(#1).getWorkInfosForUniqueWorkFlow(eq(sync))))
+            at io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:106)
+            at io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:59)
+            at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:18)
+            at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+            at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+            at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+            at app//io.mockk.proxy.jvm.advice.Interceptor.call(Interceptor.kt:27)
+            at app//io.mockk.proxy.jvm.advice.BaseAdvice.handle(BaseAdvice.kt:51)
+            at app//io.mockk.proxy.jvm.advice.jvm.JvmMockKProxyInterceptor.interceptNoSuper(JvmMockKProxyInterceptor.java:44)
+            at androidx.work.WorkManager$Subclass0.cancelUniqueWork(Unknown Source)
+            at com.ichi2.anki.worker.SyncWorker$Companion.cancel(SyncWorker.kt:263)
+            at com.ichi2.anki.IntentHandler.onCreate(IntentHandler.kt:81)
+            at android.app.Activity.performCreate(Activity.java:9155)
+            at android.app.Activity.performCreate(Activity.java:9133)
+            at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1521)
+            at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:382)
+            at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:136)
+            at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:257)
+            at org.robolectric.android.controller.ActivityController.create(ActivityController.java:134)
+            at org.robolectric.android.controller.ActivityController.create(ActivityController.java:144)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent checks foreground sync after the work query completes$1$1.invokeSuspend(IntentSyncWorkTest.kt:66)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent checks foreground sync after the work query completes$1$1.invoke(IntentSyncWorkTest.kt)
+            at com.ichi2.anki.IntentSyncWorkTest.withPendingSyncQuery(IntentSyncWorkTest.kt:141)
+            at com.ichi2.anki.IntentSyncWorkTest.access$withPendingSyncQuery(IntentSyncWorkTest.kt:30)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent checks foreground sync after the work query completes$1.invokeSuspend(IntentSyncWorkTest.kt:64)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent checks foreground sync after the work query completes$1.invoke(IntentSyncWorkTest.kt)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+            at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+            at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+            at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+            at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+            at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+            at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+            at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+            at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+            at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+            at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+            at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+            at com.ichi2.anki.IntentSyncWorkTest.sync intent checks foreground sync after the work query completes(IntentSyncWorkTest.kt:63)
+
+IntentSyncWorkTest > sync intent leaves foreground collection sync intact FAILED
+    java.lang.AssertionError: a duplicate SYNC intent must not open DeckPicker
+    Expected: null
+         but: was <Intent { act=com.ichi2.anki.DO_SYNC flg=0x4000000 xflg=0x4 cmp=com.ichi2.anki.debug/com.ichi2.anki.DeckPicker }>
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+        at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1$1.invokeSuspend(IntentSyncWorkTest.kt:51)
+        at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1$1.invoke(IntentSyncWorkTest.kt)
+        at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1$1.invoke(IntentSyncWorkTest.kt)
+        at com.ichi2.anki.CollectionManager$withLeaseForTest$2.invokeSuspend(CollectionManager.kt:228)
+        at com.ichi2.anki.CollectionManager$withLeaseForTest$2.invoke(CollectionManager.kt)
+        at com.ichi2.anki.CollectionManager$withLeaseForTest$2.invoke(CollectionManager.kt)
+        at com.ichi2.anki.CollectionLeaseManager$withLease$3$1.invokeSuspend(CollectionLeaseManager.kt:70)
+        at com.ichi2.anki.CollectionLeaseManager$withLease$3$1.invoke(CollectionLeaseManager.kt)
+        at com.ichi2.anki.CollectionLeaseManager$withLease$3$1.invoke(CollectionLeaseManager.kt)
+        at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+        at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+        at kotlinx.coroutines.CoroutineScopeKt.coroutineScope(CoroutineScope.kt:848)
+        at com.ichi2.anki.CollectionLeaseManager.withLease(CollectionLeaseManager.kt:52)
+        at com.ichi2.anki.CollectionLeaseManager.withLease$default(CollectionLeaseManager.kt:46)
+        at com.ichi2.anki.CollectionManager.withLeaseForTest(CollectionManager.kt:227)
+        at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1.invokeSuspend(IntentSyncWorkTest.kt:46)
+        at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1.invoke(IntentSyncWorkTest.kt)
+        at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1.invoke(IntentSyncWorkTest.kt)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.ichi2.anki.CollectionLeaseManager.withLease(CollectionLeaseManager.kt:52)
+        at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1.invokeSuspend(IntentSyncWorkTest.kt:46)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+
+        Caused by:
+        java.lang.AssertionError: a duplicate SYNC intent must not open DeckPicker
+        Expected: null
+             but: was <Intent { act=com.ichi2.anki.DO_SYNC flg=0x4000000 xflg=0x4 cmp=com.ichi2.anki.debug/com.ichi2.anki.DeckPicker }>
+            at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1$1.invokeSuspend(IntentSyncWorkTest.kt:51)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1$1.invoke(IntentSyncWorkTest.kt)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1$1.invoke(IntentSyncWorkTest.kt)
+            at com.ichi2.anki.CollectionManager$withLeaseForTest$2.invokeSuspend(CollectionManager.kt:228)
+            at com.ichi2.anki.CollectionManager$withLeaseForTest$2.invoke(CollectionManager.kt)
+            at com.ichi2.anki.CollectionManager$withLeaseForTest$2.invoke(CollectionManager.kt)
+            at com.ichi2.anki.CollectionLeaseManager$withLease$3$1.invokeSuspend(CollectionLeaseManager.kt:70)
+            at com.ichi2.anki.CollectionLeaseManager$withLease$3$1.invoke(CollectionLeaseManager.kt)
+            at com.ichi2.anki.CollectionLeaseManager$withLease$3$1.invoke(CollectionLeaseManager.kt)
+            at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+            at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+            at kotlinx.coroutines.CoroutineScopeKt.coroutineScope(CoroutineScope.kt:848)
+            at com.ichi2.anki.CollectionLeaseManager.withLease(CollectionLeaseManager.kt:52)
+            at com.ichi2.anki.CollectionLeaseManager.withLease$default(CollectionLeaseManager.kt:46)
+            at com.ichi2.anki.CollectionManager.withLeaseForTest(CollectionManager.kt:227)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1.invokeSuspend(IntentSyncWorkTest.kt:46)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1.invoke(IntentSyncWorkTest.kt)
+            at com.ichi2.anki.IntentSyncWorkTest$sync intent leaves foreground collection sync intact$1.invoke(IntentSyncWorkTest.kt)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+            at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+            at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+            at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+            at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+            at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+            at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+            at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+            at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+            at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+            at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+            at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+            at com.ichi2.anki.IntentSyncWorkTest.sync intent leaves foreground collection sync intact(IntentSyncWorkTest.kt:44)
+
+IntentSyncWorkTest > destroying the handler cancels its pending work query FAILED
+    org.gradle.internal.exceptions.DefaultMultiCauseException: Multiple Failures (2 failures)
+    	io.mockk.MockKException: no answer found for WorkManager(#4).cancelUniqueWork(sync) among the configured answers: (WorkManager(#4).getWorkInfosForUniqueWorkFlow(eq(sync))))
+    	java.lang.AssertionError: Robolectric leftover activities after test "destroying the handler cancels its pending work query": [com.ichi2.anki.IntentHandler]. Close ActivityControllers in the test that created them (saveControllerForCleanup / ActivityController.use / close). Retained AppCompat delegates can recreate activities on later night-mode changes.
+        at app//org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+        at app//org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+        at app//org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+        at app//org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+        at app//org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+        at java.base@21.0.11/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+        at java.base@21.0.11/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+        at java.base@21.0.11/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@21.0.11/java.lang.Thread.run(Thread.java:1583)
+
+        Caused by:
+        io.mockk.MockKException: no answer found for WorkManager(#4).cancelUniqueWork(sync) among the configured answers: (WorkManager(#4).getWorkInfosForUniqueWorkFlow(eq(sync))))
+            at io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:106)
+            at io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:59)
+            at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:18)
+            at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+            at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+            at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+            at app//io.mockk.proxy.jvm.advice.Interceptor.call(Interceptor.kt:27)
+            at app//io.mockk.proxy.jvm.advice.BaseAdvice.handle(BaseAdvice.kt:51)
+            at app//io.mockk.proxy.jvm.advice.jvm.JvmMockKProxyInterceptor.interceptNoSuper(JvmMockKProxyInterceptor.java:44)
+            at androidx.work.WorkManager$Subclass0.cancelUniqueWork(Unknown Source)
+            at com.ichi2.anki.worker.SyncWorker$Companion.cancel(SyncWorker.kt:263)
+            at com.ichi2.anki.IntentHandler.onCreate(IntentHandler.kt:81)
+            at android.app.Activity.performCreate(Activity.java:9155)
+            at android.app.Activity.performCreate(Activity.java:9133)
+            at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1521)
+            at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:382)
+            at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:136)
+            at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:257)
+            at org.robolectric.android.controller.ActivityController.create(ActivityController.java:134)
+            at org.robolectric.android.controller.ActivityController.create(ActivityController.java:144)
+            at com.ichi2.anki.IntentSyncWorkTest$destroying the handler cancels its pending work query$1$1.invokeSuspend(IntentSyncWorkTest.kt:120)
+            at com.ichi2.anki.IntentSyncWorkTest$destroying the handler cancels its pending work query$1$1.invoke(IntentSyncWorkTest.kt)
+            at com.ichi2.anki.IntentSyncWorkTest.withPendingSyncQuery(IntentSyncWorkTest.kt:141)
+            at com.ichi2.anki.IntentSyncWorkTest.access$withPendingSyncQuery(IntentSyncWorkTest.kt:30)
+            at com.ichi2.anki.IntentSyncWorkTest$destroying the handler cancels its pending work query$1.invokeSuspend(IntentSyncWorkTest.kt:118)
+            at com.ichi2.anki.IntentSyncWorkTest$destroying the handler cancels its pending work query$1.invoke(IntentSyncWorkTest.kt)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+            at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+            at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+            at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+            at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+            at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+            at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+            at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+            at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+            at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+            at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+            at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+            at com.ichi2.anki.IntentSyncWorkTest.destroying the handler cancels its pending work query(IntentSyncWorkTest.kt:117)
+
+IntentSyncWorkTest > finishing the handler before the work query completes prevents navigation FAILED
+    org.gradle.internal.exceptions.DefaultMultiCauseException: Multiple Failures (2 failures)
+    	io.mockk.MockKException: no answer found for WorkManager(#7).cancelUniqueWork(sync) among the configured answers: (WorkManager(#7).getWorkInfosForUniqueWorkFlow(eq(sync))))
+    	java.lang.AssertionError: Robolectric leftover activities after test "finishing the handler before the work query completes prevents navigation": [com.ichi2.anki.IntentHandler]. Close ActivityControllers in the test that created them (saveControllerForCleanup / ActivityController.use / close). Retained AppCompat delegates can recreate activities on later night-mode changes.
+        at app//org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+        at app//org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+        at app//org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+        at app//org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+        at app//org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+        at java.base@21.0.11/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+        at java.base@21.0.11/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+        at java.base@21.0.11/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@21.0.11/java.lang.Thread.run(Thread.java:1583)
+
+        Caused by:
+        io.mockk.MockKException: no answer found for WorkManager(#7).cancelUniqueWork(sync) among the configured answers: (WorkManager(#7).getWorkInfosForUniqueWorkFlow(eq(sync))))
+            at io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:106)
+            at io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:59)
+            at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:18)
+            at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+            at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+            at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+            at app//io.mockk.proxy.jvm.advice.Interceptor.call(Interceptor.kt:27)
+            at app//io.mockk.proxy.jvm.advice.BaseAdvice.handle(BaseAdvice.kt:51)
+            at app//io.mockk.proxy.jvm.advice.jvm.JvmMockKProxyInterceptor.interceptNoSuper(JvmMockKProxyInterceptor.java:44)
+            at androidx.work.WorkManager$Subclass0.cancelUniqueWork(Unknown Source)
+            at com.ichi2.anki.worker.SyncWorker$Companion.cancel(SyncWorker.kt:263)
+            at com.ichi2.anki.IntentHandler.onCreate(IntentHandler.kt:81)
+            at android.app.Activity.performCreate(Activity.java:9155)
+            at android.app.Activity.performCreate(Activity.java:9133)
+            at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1521)
+            at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:382)
+            at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:136)
+            at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:257)
+            at org.robolectric.android.controller.ActivityController.create(ActivityController.java:134)
+            at org.robolectric.android.controller.ActivityController.create(ActivityController.java:144)
+            at com.ichi2.anki.IntentSyncWorkTest$finishing the handler before the work query completes prevents navigation$1$1.invokeSuspend(IntentSyncWorkTest.kt:103)
+            at com.ichi2.anki.IntentSyncWorkTest$finishing the handler before the work query completes prevents navigation$1$1.invoke(IntentSyncWorkTest.kt)
+            at com.ichi2.anki.IntentSyncWorkTest.withPendingSyncQuery(IntentSyncWorkTest.kt:141)
+            at com.ichi2.anki.IntentSyncWorkTest.access$withPendingSyncQuery(IntentSyncWorkTest.kt:30)
+            at com.ichi2.anki.IntentSyncWorkTest$finishing the handler before the work query completes prevents navigation$1.invokeSuspend(IntentSyncWorkTest.kt:101)
+            at com.ichi2.anki.IntentSyncWorkTest$finishing the handler before the work query completes prevents navigation$1.invoke(IntentSyncWorkTest.kt)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+            at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+            at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+            at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+            at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+            at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+            at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+            at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+            at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+            at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+            at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+            at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+            at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+            at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+            at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+            at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+            at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+            at com.ichi2.anki.IntentSyncWorkTest.finishing the handler before the work query completes prevents navigation(IntentSyncWorkTest.kt:100)
+
+IntentSyncWorkTest > sync intent leaves pending background sync intact FAILED
+    java.lang.AssertionError: 
+    Expected: <ENQUEUED>
+         but: was <CANCELLED>
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:6)
+        at com.ichi2.anki.IntentSyncWorkTest.sync intent leaves pending background sync intact(IntentSyncWorkTest.kt:38)
+
+NoteEditorDeckSelectionTest > successive shares remember the destination in note-type mode SKIPPED
+
+NoteEditorDeckSelectionTest > successive shares use the study deck in current-deck mode SKIPPED
+
+ReviewerTest > verifyNormalStartup SKIPPED
+
+ReviewerTest > testUndoResetsCardCountsToCorrectValue SKIPPED
+
+ReviewerTest > changing deck refreshes card SKIPPED
+
+ReviewerTest > testLrnQueueAfterUndo SKIPPED
+
+ReviewerTest > testMultipleCards SKIPPED
+
+NoteEditorTest > clozeNoteWithClozeInWrongFieldDoesNotSave SKIPPED
+
+ReviewerNoParamTest > undoingCardHidesFullScreen SKIPPED
+
+ReviewerNoParamTest > showingCardHidesFullScreen SKIPPED
+
+ReviewerNoParamTest > drawerConflictsIfUp SKIPPED
+
+ReviewerNoParamTest > defaultDrawerConflictIsTrueIfGesturesEnabled SKIPPED
+
+ReviewerNoParamTest > drawerConflictsIfDown SKIPPED
+
+ReviewerNoParamTest > drawerConflictsIfRight SKIPPED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+SortTypeTest > save types different - NOTES and CARDS SKIPPED
+
+TagsListTest > test_sort_will_not_call_collectionsSort SKIPPED
+
+CardSoundConfigTest > cards with the same deck options are equal SKIPPED
+
+CustomStudyDialogTest > 'increase review limit' is not shown when there are no new cards SKIPPED
+
+CustomStudyDialogTest > 'increase review limit' is shown when there are new cards SKIPPED
+
+CustomStudyDialogTest > 'increase new limit' is shown when there are new cards SKIPPED
+
+CustomStudyDialogTest > 'increase new limit' is not shown when there are no new cards SKIPPED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+BackendSetupTest > backend replaces an unwritable temporary directory with app cache SKIPPED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+AudioRecordingControllerAndroidTest > Voice Playback handles onPause SKIPPED
+
+RobolectricRunTest > uses runTest SKIPPED
+
+FailedOwnedCleanupTest > owns an activity whose destruction fails SKIPPED
+
+RuleManagedActivityTest > activity is closed by its rule SKIPPED
+
+TemplatePreviewerViewModelTest > correct cloze ord is shown for tab SKIPPED
+
+LanguageUtilsTest > testNoLanguageIsRemoved SKIPPED
+
+UpgradeGesturesToControlsTestNoParam > test_preferences_not_opened_happy_path SKIPPED
+
+UpgradeGesturesToControlsTestNoParam > test_preferences_opened_happy_path SKIPPED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+UniqueArrayListTest > test_sorting_will_not_call_collectionsSort SKIPPED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+SyncWorkerFullSyncTest > automatic full sync follows direction and media preference FAILED
+    java.util.NoSuchElementException: List is empty.
+        at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+        at com.ichi2.anki.worker.SyncWorkerFullSyncTest$automatic full sync follows direction and media preference$1.invokeSuspend(SyncWorkerFullSyncTest.kt:96)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.worker.SyncWorkerFullSyncTest.automatic full sync follows direction and media preference(SyncWorkerFullSyncTest.kt:92)
+
+SyncWorkerFullSyncTest > backup failure prevents full download FAILED
+    org.opentest4j.AssertionFailedError: expected: <Failure {mOutputData=Data {}}> but was: <Success {mOutputData=Data {}}>
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+        at app//kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+        at app//kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+        at app//kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+        at com.ichi2.anki.worker.SyncWorkerFullSyncTest$backup failure prevents full download$1.invokeSuspend(SyncWorkerFullSyncTest.kt:122)
+        at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.worker.SyncWorkerFullSyncTest.backup failure prevents full download(SyncWorkerFullSyncTest.kt:120)
+
+SyncWorkerFullSyncTest > failed full sync reopens the collection without starting media FAILED
+    org.opentest4j.AssertionFailedError: expected: <Failure {mOutputData=Data {}}> but was: <Success {mOutputData=Data {}}>
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+        at app//kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+        at app//kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+        at app//kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+        at com.ichi2.anki.worker.SyncWorkerFullSyncTest$failed full sync reopens the collection without starting media$1.invokeSuspend(SyncWorkerFullSyncTest.kt:111)
+        at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.worker.SyncWorkerFullSyncTest.failed full sync reopens the collection without starting media(SyncWorkerFullSyncTest.kt:108)
+
+SyncWorkerTest > failed sync advances the retry timestamp FAILED
+    java.lang.AssertionError: 
+    Expected: <1600000000000L>
+         but: was <0L>
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:6)
+        at com.ichi2.anki.worker.SyncWorkerTest$failed sync advances the retry timestamp$1.invokeSuspend(SyncWorkerTest.kt:102)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.worker.SyncWorkerTest.failed sync advances the retry timestamp(SyncWorkerTest.kt:94)
+
+SyncWorkerTest > failed sync still advances the retry timestamp when notifications are disabled FAILED
+    java.lang.AssertionError: 
+    Expected: <1600000000000L>
+         but: was <0L>
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:6)
+        at com.ichi2.anki.worker.SyncWorkerTest$failed sync still advances the retry timestamp when notifications are disabled$1.invokeSuspend(SyncWorkerTest.kt:136)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.worker.SyncWorkerTest.failed sync still advances the retry timestamp when notifications are disabled(SyncWorkerTest.kt:122)
+
+SyncWorkerTest > cancelled sync advances the retry timestamp FAILED
+    java.lang.AssertionError: 
+    Expected: <1600000000000L>
+         but: was <0L>
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+        at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:6)
+        at com.ichi2.anki.worker.SyncWorkerTest$cancelled sync advances the retry timestamp$1.invokeSuspend(SyncWorkerTest.kt:152)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+        at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+        at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+        at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+        at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+        at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+        at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+        at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+        at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest_dWUq8MI$lambda$0(AnkiTest.kt:412)
+        at com.ichi2.anki.RobolectricTest.withTestDispatcher(RobolectricTest.kt:505)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI(AnkiTest.kt:409)
+        at com.ichi2.anki.RobolectricTest.runTest-dWUq8MI(RobolectricTest.kt:87)
+        at com.ichi2.anki.libanki.testutils.AnkiTest.runTest-dWUq8MI$default(AnkiTest.kt:394)
+        at com.ichi2.anki.worker.SyncWorkerTest.cancelled sync advances the retry timestamp(SyncWorkerTest.kt:143)
+
+JvmRunTest > uses runTest SKIPPED
+
+MixedOwnershipTest > leaks an activity alongside an owned controller SKIPPED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :AnkiDroid:testPlayDebugUnitTest
+
+3638 tests completed, 14 failed, 112 skipped
+
+> Task :AnkiDroid:testPlayDebugUnitTest FAILED
+> Task :AnkiDroid:finalizeTestRoborazziPlayDebug SKIPPED
+
+[Incubating] Problems report is available at: file:///home/Anki-Android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':AnkiDroid:testPlayDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/Anki-Android/AnkiDroid/build/reports/tests/testPlayDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 51m 51s
+296 actionable tasks: 143 executed, 141 from cache, 12 up-to-date
+Configuration cache entry stored.
+Merged 492 files → /logs/verifier/all-testsuites.xml
+INVALID report: No test transitioned from non-pass to pass.

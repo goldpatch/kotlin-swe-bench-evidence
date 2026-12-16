@@ -1,0 +1,713 @@
+diff --git a/AnkiDroid/src/main/java/com/ichi2/anki/IntentHandler.kt b/AnkiDroid/src/main/java/com/ichi2/anki/IntentHandler.kt
+index ca424c2..08e8d07 100644
+--- a/AnkiDroid/src/main/java/com/ichi2/anki/IntentHandler.kt
++++ b/AnkiDroid/src/main/java/com/ichi2/anki/IntentHandler.kt
+@@ -12,6 +12,7 @@ import androidx.annotation.CheckResult
+ import androidx.annotation.VisibleForTesting
+ import androidx.core.app.TaskStackBuilder
+ import androidx.core.content.FileProvider
++import androidx.lifecycle.lifecycleScope
+ import androidx.work.WorkManager
+ import com.ichi2.anki.common.analytics.reportPotentiallyDeadCode
+ import com.ichi2.anki.common.annotations.NeedsTest
+@@ -28,14 +29,15 @@ import com.ichi2.anki.common.utils.android.showThemedToast
+ import com.ichi2.anki.common.utils.ext.getParcelableExtraCompat
+ import com.ichi2.anki.dialogs.DialogHandler.Companion.storeMessage
+ import com.ichi2.anki.dialogs.DialogHandlerMessage
+-import com.ichi2.anki.dialogs.requireDeckPickerOrShowError
+ import com.ichi2.anki.exception.SystemStorageException
+ import com.ichi2.anki.libanki.DeckId
+ import com.ichi2.anki.settings.Prefs
++import com.ichi2.anki.sync.MeteredSyncPolicy
+ import com.ichi2.anki.shareddeck.SharedDecksDownloadFragment
+ import com.ichi2.anki.ui.windows.reviewer.ReviewerFragment
+ import com.ichi2.anki.utils.MimeTypeUtils
+ import com.ichi2.anki.worker.SyncWorker
++import com.ichi2.anki.worker.UniqueWorkNames
+ import com.ichi2.utils.FileUtil
+ import com.ichi2.utils.ImportResult
+ import com.ichi2.utils.ImportUtils.handleFileImport
+@@ -46,6 +48,7 @@ import com.ichi2.utils.NetworkUtils
+ import com.ichi2.utils.TruncatedString
+ import com.ichi2.utils.copyToClipboard
+ import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.launch
+ import timber.log.Timber
+ import java.io.File
+@@ -76,7 +79,8 @@ class IntentHandler : AbstractIntentHandler() {
+         val runIfStoragePermissions = { runnable: () -> Unit -> performActionIfStorageAccessible(reloadIntent, action) { runnable() } }
+         val launchType = getLaunchType(intent)
+         // TODO block the UI with some kind of ProgressDialog instead of cancelling the sync work
+-        if (requiresCollectionAccess(launchType)) {
++        // A sync intent must not cancel the sync it would start: it does not start a second one
++        if (requiresCollectionAccess(launchType) && launchType != LaunchType.SYNC) {
+             if (WorkManager.isInitialized()) {
+                 SyncWorker.cancel(this)
+             } else {
+@@ -452,38 +456,79 @@ class IntentHandler : AbstractIntentHandler() {
+                 which = WhichDialogHandler.MSG_DO_SYNC,
+                 analyticName = "DoSyncDialog",
+             ) {
++            /**
++             * Starts a background sync through [SyncWorker], so the sync and the media sync which
++             * follows it continue after [activity] is closed.
++             *
++             * Nothing is started if a sync can't run now or is already running.
++             * No prompt is shown, as the user is not interacting with AnkiDroid.
++             */
+             override fun handleAsyncMessage(activity: AnkiActivity) {
+-                // we may be called via any AnkiActivity but sync is a DeckPicker thing
+-                val deckPicker = activity.requireDeckPickerOrShowError() ?: return
+-                val res = deckPicker.resources
+-                val hkey = Prefs.hkey
+                 val millisecondsSinceLastSync = millisecondsSinceLastSync()
+-                val limited = millisecondsSinceLastSync < INTENT_SYNC_MIN_INTERVAL
+-                if (!limited && !hkey.isNullOrEmpty() && NetworkUtils.isOnline) {
+-                    deckPicker.sync()
+-                } else {
+-                    val err = res.getString(CommonString.sync_error)
+-                    if (limited) {
+-                        val remainingTimeInSeconds =
+-                            max((INTENT_SYNC_MIN_INTERVAL - millisecondsSinceLastSync) / 1000, 1)
+-                        // getQuantityString needs an int
+-                        val remaining = min(Int.MAX_VALUE.toLong(), remainingTimeInSeconds).toInt()
+-                        val message =
+-                            res.getQuantityString(
+-                                CommonPlurals.sync_automatic_sync_needs_more_time,
+-                                remaining,
+-                                remaining,
+-                            )
+-                        deckPicker.showSimpleNotification(err, message, NotificationChannel.SYNC)
+-                    } else {
+-                        deckPicker.showSimpleNotification(
+-                            err,
+-                            res.getString(CommonString.youre_offline),
+-                            NotificationChannel.SYNC,
+-                        )
++                val dropReason =
++                    when {
++                        !isLoggedIn() -> "not logged in"
++                        MeteredSyncPolicy.shouldBlock() -> "blocked by metered connection"
++                        millisecondsSinceLastSync < INTENT_SYNC_MIN_INTERVAL -> {
++                            activity.notifyRateLimited(millisecondsSinceLastSync)
++                            "rate limited"
++                        }
++                        !NetworkUtils.isOnline -> {
++                            activity.notifySyncError(activity.getString(CommonString.youre_offline))
++                            "offline"
++                        }
++                        else -> null
++                    }
++                if (dropReason != null) {
++                    Timber.i("Sync intent: dropped, %s", dropReason)
++                    activity.finishIfDeckPicker()
++                    return
++                }
++                // cancelled with the activity: the sync is not started if the activity is destroyed first
++                activity.lifecycleScope.launch {
++                    try {
++                        startBackgroundSync(activity)
++                    } finally {
++                        activity.finishIfDeckPicker()
+                     }
+                 }
+-                deckPicker.finish()
++            }
++
++            private suspend fun startBackgroundSync(activity: AnkiActivity) {
++                val syncQueued =
++                    WorkManager
++                        .getInstance(activity)
++                        .getWorkInfosForUniqueWorkFlow(UniqueWorkNames.SYNC)
++                        .first()
++                        .any { !it.state.isFinished }
++                if (syncQueued) {
++                    Timber.i("Sync intent: dropped, a background sync is queued")
++                    return
++                }
++                CollectionManager.collectionLease?.takeIf { it.operation in foregroundSyncOperations }?.let {
++                    Timber.i("Sync intent: dropped, %s", it)
++                    return
++                }
++                val auth = syncAuth() ?: return
++                Timber.i("Sync intent: starting background sync")
++                SyncWorker.start(activity, auth, syncMedia = shouldFetchMedia())
++            }
++
++            private fun AnkiActivity.notifyRateLimited(millisecondsSinceLastSync: Long) {
++                val remainingTimeInSeconds = max((INTENT_SYNC_MIN_INTERVAL - millisecondsSinceLastSync) / 1000, 1)
++                // getQuantityString needs an int
++                val remaining = min(Int.MAX_VALUE.toLong(), remainingTimeInSeconds).toInt()
++                notifySyncError(
++                    resources.getQuantityString(CommonPlurals.sync_automatic_sync_needs_more_time, remaining, remaining),
++                )
++            }
++
++            private fun AnkiActivity.notifySyncError(message: String) =
++                showSimpleNotification(getString(CommonString.sync_error), message, NotificationChannel.SYNC)
++
++            /** Returns to the calling app: the [DeckPicker] was only opened to handle the intent. */
++            private fun AnkiActivity.finishIfDeckPicker() {
++                if (this is DeckPicker) finish()
+             }
+ 
+             override fun toMessage(): Message = emptyMessage(this.what)
+@@ -493,6 +538,10 @@ class IntentHandler : AbstractIntentHandler() {
+                     (
+                         2 * 60000 // 2min minimum sync interval
+                     ).toLong()
++
++                /** Operations of a sync started from the [DeckPicker], which a sync intent must not interrupt */
++                private val foregroundSyncOperations =
++                    setOf(CollectionOperation.SYNC, CollectionOperation.FULL_UPLOAD, CollectionOperation.FULL_DOWNLOAD)
+             }
+         }
+ 
+diff --git a/AnkiDroid/src/main/java/com/ichi2/anki/worker/SyncWorker.kt b/AnkiDroid/src/main/java/com/ichi2/anki/worker/SyncWorker.kt
+index 2247b21..c1f019b 100644
+--- a/AnkiDroid/src/main/java/com/ichi2/anki/worker/SyncWorker.kt
++++ b/AnkiDroid/src/main/java/com/ichi2/anki/worker/SyncWorker.kt
+@@ -19,19 +19,25 @@ import androidx.work.WorkManager
+ import androidx.work.WorkerParameters
+ import anki.collection.Progress
+ import anki.sync.SyncCollectionResponse
++import com.ichi2.anki.BackupManager
+ import com.ichi2.anki.CollectionManager
+ import com.ichi2.anki.CollectionManager.TR
+ import com.ichi2.anki.CollectionManager.withCol
++import com.ichi2.anki.CollectionManager.withColExclusive
++import com.ichi2.anki.CollectionOperation
+ import com.ichi2.anki.CommonString
+ import com.ichi2.anki.NotificationChannel
+ import com.ichi2.anki.R
+ import com.ichi2.anki.cancelSync
++import com.ichi2.anki.reopen
+ import com.ichi2.anki.common.permissions.canPostNotifications
+ import com.ichi2.anki.notifications.NotificationId
+ import com.ichi2.anki.setLastSyncTimeToNow
+ import com.ichi2.anki.settings.Prefs
++import com.ichi2.anki.sync.MediaSync
+ import com.ichi2.anki.sync.MeteredSyncPolicy
+ import com.ichi2.anki.sync.SyncAuth
++import com.ichi2.anki.sync.fullUploadOrDownload
+ import com.ichi2.anki.sync.syncCollection
+ import com.ichi2.anki.utils.ext.trySetForeground
+ import kotlinx.coroutines.Dispatchers
+@@ -56,7 +62,8 @@ val syncLock = Mutex()
+  *
+  * Media is synced by enqueueing a [SyncMediaWorker] work, which doesn't block the collection.
+  *
+- * Note that one-way syncs will be ignored, since they require user input.
++ * A one-way sync decided by the server is performed. If the user must choose its direction,
++ * the sync is skipped.
+  *
+  * That is useful when the user isn't interacting with
+  * the app, like when doing an automatic sync after leaving the app.
+@@ -85,30 +92,34 @@ class SyncWorker(
+         val shouldSyncMedia = inputData.getBoolean(SYNC_MEDIA_KEY, false)
+ 
+         try {
+-            syncCollection(auth, shouldSyncMedia)
+-        } catch (cancellationException: CancellationException) {
+-            Timber.w(cancellationException, "SyncWorker cancelled (user tapped Cancel or WorkManager cancelled)")
+-            notificationManager?.cancel(NotificationId.SYNC)
+-            Timber.d("SyncWorker: progress notification cancelled after worker cancellation")
+-            cancelSync(CollectionManager.getBackend())
+-            throw cancellationException
+-        } catch (throwable: Throwable) {
+-            Timber.w(throwable, "SyncWorker failed")
+-            notify {
+-                setContentTitle(applicationContext.getString(CommonString.sync_error))
+-                throwable.localizedMessage?.let { message ->
+-                    setContentText(message)
++            try {
++                syncCollection(auth, shouldSyncMedia)
++            } catch (cancellationException: CancellationException) {
++                Timber.w(cancellationException, "SyncWorker cancelled (user tapped Cancel or WorkManager cancelled)")
++                notificationManager?.cancel(NotificationId.SYNC)
++                Timber.d("SyncWorker: progress notification cancelled after worker cancellation")
++                cancelSync(CollectionManager.getBackend())
++                throw cancellationException
++            } catch (throwable: Throwable) {
++                Timber.w(throwable, "SyncWorker failed")
++                notify {
++                    setContentTitle(applicationContext.getString(CommonString.sync_error))
++                    throwable.localizedMessage?.let { message ->
++                        setContentText(message)
++                    }
+                 }
++                Timber.d("SyncWorker: showing failure notification")
++                return Result.failure()
+             }
+-            Timber.d("SyncWorker: showing failure notification")
+-            return Result.failure()
+-        }
+-        Timber.d("SyncWorker: cancelling progress notification (sync completed)")
+-        notificationManager?.cancel(NotificationId.SYNC)
++            Timber.d("SyncWorker: cancelling progress notification (sync completed)")
++            notificationManager?.cancel(NotificationId.SYNC)
+ 
+-        Timber.d("SyncWorker: success")
+-        setLastSyncTimeToNow()
+-        return Result.success()
++            Timber.d("SyncWorker: success")
++            return Result.success()
++        } finally {
++            // Always update last sync time, as foreground sync does, to prevent retry loops. See #19776
++            setLastSyncTimeToNow()
++        }
+     }
+ 
+     private suspend fun syncCollection(
+@@ -143,25 +154,23 @@ class SyncWorker(
+                 }
+             }
+         Timber.i("Sync required: %s", response.required)
++        val syncAuth =
++            if (response.hasNewEndpoint() && response.newEndpoint.isNotEmpty()) {
++                Prefs.currentSyncUri = response.newEndpoint
++                auth.withEndpoint(response.newEndpoint)
++            } else {
++                auth
++            }
+         when (response.required) {
+             // a successful sync returns this value
+             SyncCollectionResponse.ChangesRequired.NO_CHANGES -> {
+                 withCol { _loadScheduler() } // scheduler version may have changed
+-                if (!syncMedia) return
+-                val syncAuth =
+-                    if (response.hasNewEndpoint() && response.newEndpoint.isNotEmpty()) {
+-                        Prefs.currentSyncUri = response.newEndpoint
+-                        auth.withEndpoint(response.newEndpoint)
+-                    } else {
+-                        auth
+-                    }
+-                syncMedia(syncAuth)
+             }
+-            SyncCollectionResponse.ChangesRequired.FULL_SYNC,
+-            SyncCollectionResponse.ChangesRequired.FULL_DOWNLOAD,
+-            SyncCollectionResponse.ChangesRequired.FULL_UPLOAD,
+-            -> {
+-                Timber.d("One-way sync required: Skipping background sync")
++            SyncCollectionResponse.ChangesRequired.FULL_DOWNLOAD -> fullDownload(syncAuth)
++            SyncCollectionResponse.ChangesRequired.FULL_UPLOAD -> fullUpload(syncAuth)
++            SyncCollectionResponse.ChangesRequired.FULL_SYNC -> {
++                Timber.d("Full sync direction requires user input: Skipping background sync")
++                return
+             }
+             SyncCollectionResponse.ChangesRequired.UNRECOGNIZED,
+             SyncCollectionResponse.ChangesRequired.NORMAL_SYNC,
+@@ -170,6 +179,52 @@ class SyncWorker(
+                 TODO("should never happen")
+             }
+         }
++        if (syncMedia) {
++            syncMedia(syncAuth)
++        }
++    }
++
++    /** Replaces the local collection with the server's, after backing it up. */
++    private suspend fun fullDownload(auth: SyncAuth) {
++        Timber.i("SyncWorker: full collection download required by the server")
++        withColExclusive(
++            operation = CollectionOperation.FULL_DOWNLOAD,
++            onCancel = ::cancelSync,
++        ) {
++            try {
++                val created =
++                    createBackup(
++                        BackupManager.getBackupDirectoryFromCollection(colDb),
++                        force = true,
++                        waitForCompletion = true,
++                    )
++                if (!created) {
++                    Timber.i("SyncWorker: Backup skipped before full download: collection unchanged")
++                }
++                close(downgrade = false, forFullSync = true)
++                // Media starts through SyncMediaWorker so WorkManager can enforce network constraints.
++                fullUploadOrDownload(auth, upload = false, mediaSync = MediaSync.Skip)
++            } finally {
++                reopen(afterFullSync = true)
++            }
++        }
++    }
++
++    /** Replaces the server's collection with the local one. */
++    private suspend fun fullUpload(auth: SyncAuth) {
++        Timber.i("SyncWorker: full collection upload required by the server")
++        withColExclusive(
++            operation = CollectionOperation.FULL_UPLOAD,
++            onCancel = ::cancelSync,
++        ) {
++            close(downgrade = false, forFullSync = true)
++            try {
++                // Media starts through SyncMediaWorker so WorkManager can enforce network constraints.
++                fullUploadOrDownload(auth, upload = true, mediaSync = MediaSync.Skip)
++            } finally {
++                reopen(afterFullSync = true)
++            }
++        }
+     }
+ 
+     private suspend fun syncMedia(auth: SyncAuth) {
+diff --git a/AnkiDroid/src/test/java/com/ichi2/anki/IntentSyncTest.kt b/AnkiDroid/src/test/java/com/ichi2/anki/IntentSyncTest.kt
+new file mode 100644
+index 0000000..dac9fdd
+--- /dev/null
++++ b/AnkiDroid/src/test/java/com/ichi2/anki/IntentSyncTest.kt
+@@ -0,0 +1,164 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++package com.ichi2.anki
++
++import androidx.test.ext.junit.runners.AndroidJUnit4
++import androidx.work.WorkInfo
++import androidx.work.WorkManager
++import anki.sync.syncAuth
++import com.ichi2.anki.IntentHandler.Companion.DoSync
++import com.ichi2.anki.common.time.TimeManager
++import com.ichi2.anki.settings.Prefs
++import com.ichi2.anki.sync.SyncAuth
++import com.ichi2.anki.worker.SyncWorker
++import com.ichi2.anki.worker.UniqueWorkNames
++import com.ichi2.utils.NetworkUtils
++import io.mockk.every
++import io.mockk.mockk
++import io.mockk.mockkObject
++import io.mockk.unmockkObject
++import io.mockk.verify
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.flow.flow
++import kotlinx.coroutines.runBlocking
++import org.junit.After
++import org.junit.Before
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.Shadows.shadowOf
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++
++/** A `com.ichi2.anki.DO_SYNC` intent runs its sync through [SyncWorker]. */
++@RunWith(AndroidJUnit4::class)
++class IntentSyncTest : RobolectricTest() {
++    private val workManager get() = WorkManager.getInstance(targetContext)
++
++    private val syncWork: List<WorkInfo>
++        get() = workManager.getWorkInfosForUniqueWork(UniqueWorkNames.SYNC).get()
++
++    private var online = true
++    private var metered = false
++
++    @Before
++    fun setUpSync() {
++        setIntroductionSlidesShown(true)
++        Prefs.hkey = "test"
++        Prefs.lastSyncTime = 0
++        Prefs.allowSyncOnMeteredConnections = false
++        mockkObject(NetworkUtils)
++        every { NetworkUtils.isOnline } answers { online }
++        every { NetworkUtils.isActiveNetworkMetered() } answers { metered }
++    }
++
++    @After
++    fun tearDownSync() {
++        unmockkObject(NetworkUtils)
++    }
++
++    private fun handleSyncIntent(activity: AnkiActivity) {
++        DoSync().handleAsyncMessage(activity)
++        advanceRobolectricLooper()
++    }
++
++    private fun assertDropped() {
++        val activity = startRegularActivity<DeckPicker>()
++        handleSyncIntent(activity)
++        assertTrue(syncWork.isEmpty(), "sync must not be enqueued")
++        assertEquals(0L, Prefs.lastSyncTime, "a dropped intent is not a sync attempt")
++        assertNull(shadowOf(activity).nextStartedActivity, "no prompt or screen may be shown")
++    }
++
++    @Test
++    fun `sync intent starts the background sync worker`() {
++        val activity = startRegularActivity<DeckPicker>()
++        handleSyncIntent(activity)
++
++        assertEquals(1, syncWork.size, "sync intent must enqueue SyncWorker")
++        assertEquals(0L, Prefs.lastSyncTime, "the worker updates the sync time when the attempt ends")
++        assertNull(shadowOf(activity).nextStartedActivity)
++    }
++
++    @Test
++    fun `sync intent is dropped when logged out`() {
++        Prefs.hkey = ""
++        assertDropped()
++    }
++
++    @Test
++    fun `sync intent is dropped when offline`() {
++        online = false
++        assertDropped()
++    }
++
++    @Test
++    fun `sync intent is dropped when the metered policy blocks it`() {
++        metered = true
++        assertDropped()
++    }
++
++    @Test
++    fun `sync intent is dropped when rate limited`() {
++        val now = TimeManager.time.intTimeMS()
++        Prefs.lastSyncTime = now
++        val activity = startRegularActivity<DeckPicker>()
++        handleSyncIntent(activity)
++        assertTrue(syncWork.isEmpty())
++        assertEquals(now, Prefs.lastSyncTime)
++    }
++
++    @Test
++    fun `sync intent does not replace a queued sync`() {
++        SyncWorker.start(targetContext, SyncAuth(syncAuth { hkey = "test" }), syncMedia = false)
++        val queued = syncWork.single().id
++        // KEEP would hide a second request, so check that the handler does not try to start one
++        mockkObject(SyncWorker.Companion)
++        try {
++            every { SyncWorker.start(any(), any(), any()) } throws AssertionError("sync must not be started")
++            val activity = startRegularActivity<DeckPicker>()
++            handleSyncIntent(activity)
++
++            assertEquals(queued, syncWork.single().id)
++            assertNull(shadowOf(activity).nextStartedActivity, "the deck picker must not be opened")
++        } finally {
++            unmockkObject(SyncWorker.Companion)
++        }
++    }
++
++    @Test
++    fun `sync intent does nothing while a foreground sync holds the collection`() {
++        val activity = startRegularActivity<DeckPicker>()
++        for (operation in listOf(CollectionOperation.SYNC, CollectionOperation.FULL_UPLOAD, CollectionOperation.FULL_DOWNLOAD)) {
++            runBlocking {
++                CollectionManager.withLeaseForTest(operation) { handleSyncIntent(activity) }
++            }
++            assertTrue(syncWork.isEmpty(), "$operation: sync must not be enqueued")
++            assertNull(shadowOf(activity).nextStartedActivity, "$operation: the deck picker must not be opened")
++        }
++    }
++
++    @Test
++    fun `sync intent is dropped if the activity is destroyed before the work query completes`() {
++        val controller = startActivityControllerNormallyOpenCollectionWithIntent(this, DeckPicker::class.java, null)
++        val queryResult = CompletableDeferred<List<WorkInfo>>()
++        val workManager = mockk<WorkManager>()
++        every { workManager.getWorkInfosForUniqueWorkFlow(UniqueWorkNames.SYNC) } returns flow { emit(queryResult.await()) }
++        mockkObject(WorkManager.Companion, SyncWorker.Companion)
++        try {
++            every { WorkManager.getInstance(any()) } returns workManager
++            every { SyncWorker.start(any(), any(), any()) } throws AssertionError("sync must not be started")
++
++            DoSync().handleAsyncMessage(controller.get())
++            controller.pause().stop().destroy()
++            // no sync is queued: the sync would start if the query was still observed
++            queryResult.complete(emptyList())
++            advanceRobolectricLooper()
++
++            verify(exactly = 0) { SyncWorker.start(any(), any(), any()) }
++        } finally {
++            unmockkObject(WorkManager.Companion, SyncWorker.Companion)
++        }
++    }
++
++}
+diff --git a/AnkiDroid/src/test/java/com/ichi2/anki/worker/SyncWorkerFullSyncTest.kt b/AnkiDroid/src/test/java/com/ichi2/anki/worker/SyncWorkerFullSyncTest.kt
+new file mode 100644
+index 0000000..513a854
+--- /dev/null
++++ b/AnkiDroid/src/test/java/com/ichi2/anki/worker/SyncWorkerFullSyncTest.kt
+@@ -0,0 +1,184 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++package com.ichi2.anki.worker
++
++import androidx.test.ext.junit.runners.AndroidJUnit4
++import androidx.work.ListenableWorker.Result
++import androidx.work.WorkManager
++import androidx.work.testing.TestListenableWorkerBuilder
++import anki.sync.FullUploadOrDownloadRequest
++import anki.sync.SyncCollectionResponse
++import anki.sync.syncAuth
++import anki.sync.syncCollectionResponse
++import com.ichi2.anki.BackupManager
++import com.ichi2.anki.CollectionManager
++import com.ichi2.anki.RobolectricTest
++import com.ichi2.anki.settings.Prefs
++import com.ichi2.anki.sync.SyncAuth
++import com.ichi2.testutils.BackupManagerTestUtilities
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.launch
++import net.ankiweb.rsdroid.Backend
++import net.ankiweb.rsdroid.BackendFactory
++import org.junit.After
++import org.junit.Before
++import org.junit.Test
++import org.junit.runner.RunWith
++import java.io.File
++import kotlin.test.assertEquals
++import kotlin.test.assertFalse
++import kotlin.test.assertNotEquals
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++
++/** [SyncWorker] follows a full sync the server decides, and records every sync attempt. */
++@RunWith(AndroidJUnit4::class)
++class SyncWorkerFullSyncTest : RobolectricTest() {
++    private var syncRequired = SyncCollectionResponse.ChangesRequired.NO_CHANGES
++    private var syncError: Exception? = null
++    private var onSync: () -> Unit = {}
++    private var fullSyncRequest: FullUploadOrDownloadRequest? = null
++
++    /** Whether a backup existed and the collection was closed when the full transfer ran. */
++    private var backupExistedAtTransfer = false
++    private var collectionOpenAtTransfer = true
++    private var mediaQueuedAtTransfer = true
++
++    override fun getCollectionStorageMode() = CollectionStorageMode.ON_DISK
++
++    private val mediaWork get() = WorkManager.getInstance(targetContext).getWorkInfosForUniqueWork(UniqueWorkNames.SYNC_MEDIA).get()
++
++    @Before
++    fun setUpBackend() {
++        BackupManagerTestUtilities.setupSpaceForBackup(targetContext)
++        Prefs.lastSyncTime = 0
++        kotlinx.coroutines.runBlocking { CollectionManager.discardBackend() }
++        BackendFactory.setOverride {
++            object : Backend() {
++                override fun syncCollection(
++                    auth: anki.sync.SyncAuth,
++                    syncMedia: Boolean,
++                ): SyncCollectionResponse {
++                    onSync()
++                    syncError?.let { throw it }
++                    return syncCollectionResponse {
++                        required = syncRequired
++                        serverMediaUsn = 1
++                    }
++                }
++
++                override fun fullUploadOrDownload(input: FullUploadOrDownloadRequest) {
++                    fullSyncRequest = input
++                    collectionOpenAtTransfer = CollectionManager.isOpenUnsafe()
++                    backupExistedAtTransfer = backupFiles().isNotEmpty()
++                    mediaQueuedAtTransfer = mediaWork.isNotEmpty()
++                }
++
++                override fun syncMedia(input: anki.sync.SyncAuth) {}
++            }
++        }
++    }
++
++    @After
++    fun resetBackend() {
++        BackupManagerTestUtilities.reset()
++        BackendFactory.setOverride(null)
++    }
++
++    private var backupDir: File? = null
++
++    private fun backupFiles(): List<File> = backupDir?.listFiles()?.filter { it.name.endsWith(".colpkg") }.orEmpty()
++
++    private suspend fun runWorker(syncMedia: Boolean = true): Result {
++        val input =
++            androidx.work.Data
++                .Builder()
++                .putAll(SyncAuth(syncAuth { hkey = "test" }).toWorkData())
++                .putBoolean("syncMedia", syncMedia)
++                .build()
++        return TestListenableWorkerBuilder<SyncWorker>(targetContext, input).build().doWork()
++    }
++
++    @Test
++    fun `full upload decided by the server is performed in the background`() =
++        runTest {
++            syncRequired = SyncCollectionResponse.ChangesRequired.FULL_UPLOAD
++
++            assertEquals(Result.success(), runWorker())
++
++            val request = requireNotNull(fullSyncRequest) { "full upload must run" }
++            assertTrue(request.upload)
++            assertFalse(request.hasServerUsn(), "media must be synced by SyncMediaWorker")
++            assertFalse(collectionOpenAtTransfer, "the collection must be closed for the transfer")
++            assertFalse(mediaQueuedAtTransfer, "media must only sync after the transfer")
++            assertTrue(CollectionManager.isOpenUnsafe(), "the collection must be reopened")
++            assertEquals(1, mediaWork.size)
++        }
++
++    @Test
++    fun `full download decided by the server is performed after a backup`() =
++        runTest {
++            addBasicNote("front", "back")
++            backupDir = File(BackupManager.getBackupDirectoryFromCollection(col.colDb))
++            syncRequired = SyncCollectionResponse.ChangesRequired.FULL_DOWNLOAD
++
++            assertEquals(Result.success(), runWorker())
++
++            val request = requireNotNull(fullSyncRequest) { "full download must run" }
++            assertFalse(request.upload)
++            assertTrue(backupExistedAtTransfer, "the collection must be backed up before a download")
++            assertFalse(collectionOpenAtTransfer)
++            assertFalse(mediaQueuedAtTransfer)
++            assertTrue(CollectionManager.isOpenUnsafe())
++            assertEquals(1, mediaWork.size)
++        }
++
++    @Test
++    fun `full sync without media does not queue media`() =
++        runTest {
++            syncRequired = SyncCollectionResponse.ChangesRequired.FULL_UPLOAD
++
++            assertEquals(Result.success(), runWorker(syncMedia = false))
++
++            assertTrue(requireNotNull(fullSyncRequest).upload)
++            assertTrue(mediaWork.isEmpty())
++        }
++
++    @Test
++    fun `a full sync the user must choose is skipped`() =
++        runTest {
++            syncRequired = SyncCollectionResponse.ChangesRequired.FULL_SYNC
++
++            runWorker()
++
++            assertNull(fullSyncRequest)
++            assertTrue(mediaWork.isEmpty())
++        }
++
++    @Test
++    fun `successful sync updates the last sync time`() =
++        runTest {
++            assertEquals(Result.success(), runWorker())
++            assertNotEquals(0L, Prefs.lastSyncTime)
++        }
++
++    @Test
++    fun `failed sync updates the last sync time`() =
++        runTest {
++            syncError = IllegalStateException("failed")
++            assertEquals(Result.failure(), runWorker())
++            assertNotEquals(0L, Prefs.lastSyncTime)
++        }
++
++    @Test
++    fun `cancelled sync updates the last sync time`() =
++        runTest {
++            lateinit var work: Job
++            onSync = { work.cancel() }
++            work = launch { runWorker() }
++            work.join()
++
++            assertTrue(work.isCancelled)
++            assertNotEquals(0L, Prefs.lastSyncTime)
++        }
++}
