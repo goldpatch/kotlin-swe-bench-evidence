@@ -7,10 +7,12 @@ AnkiDroid's `DO_SYNC` intent through the background `SyncWorker` so media syncs 
 open, and to follow server-decided full syncs in the background. The grader is the merged PR's own 14
 tests, unchanged.
 
-Six agent runs scored 0 of 1. This folder has the complete record of each run so that the reason can be
-checked rather than taken on trust.
+Six agent runs on the task scored 0 of 1. This folder has the complete record of each run so that the
+reason can be checked rather than taken on trust. A seventh run, made on 2026-12-17 on a modified
+wording to test the explanation below, scored 1; it is reported separately and is not a run of the
+committed task.
 
-All runs were made on 2026-12-15 with Harbor, the task's Docker image
+All runs were made with Harbor, the task's Docker image
 (`ghcr.io/goldpatch/kotlin-swe-bench/ankidroid_anki-android:persistent-pr-22273`), 2 vCPU, 14 GB RAM, the
 agent container without network (`[agent] network_mode = "no-network"` in `task.toml`), a 30-minute agent
 timeout and a 60-minute verifier timeout. Claude Code 2.1.347 ran with its default settings and a $10
@@ -29,6 +31,7 @@ budget cap; no run reached the cap.
 | opus-1 | 0 | 12/14 | 3953 | 2 | 30 min 02 s | 63 | $2.61 | AgentTimeoutError | 53 min 42 s |
 | opus-2 | 0 | 12/14 | 3951 | 2 | 26 min 38 s | 48 | $2.45 |  | 49 min 56 s |
 | opus-3 | 0 | 9/14 | 3944 | 5 | 20 min 21 s | 41 | $2.57 |  | 43 min 59 s |
+| v3-opus-1 (modified wording) | 1 | 14/14 | 3952 | 0 | 17 min 50 s | 34 | $1.64 |  | 38 min 12 s |
 
 "JUnit cases" is the number of test cases in the verifier's merged `all-testsuites.xml` (116 of them are
 skipped in every run). Gradle's own summary line counts 3,638 completed tests; both numbers are in each
@@ -43,6 +46,8 @@ task test are replaced by the task's version before the tests run (`tests/test.s
   Interface section (`instruction-as-run/sonnet-runs.md`).
 - **opus-1..3**: Claude Code with Opus 5.5, on the committed wording (`instruction-as-run/opus-runs.md`,
   identical to the task's `instruction.md`).
+- **v3-opus-1**: Claude Code with Opus 5.5, on the committed wording with one Requirements bullet changed
+  (`instruction-as-run/opus-v3-run.md`). Made after the analysis below, to test it. Not the committed task.
 
 `tests-by-run.md` has the 14 tests against every run.
 
@@ -114,6 +119,30 @@ already finishing does not navigate. The committed wording lists the conditions;
 must be evaluated after the asynchronous query completes. If that is judged under-specified rather than
 part of the task, a one-line addition to Requirements and a rerun would settle it; it was left out so as
 not to hand over the solution.
+
+A note on our own wording: the Interface section calls `DoSync().handleAsyncMessage` "the handler for a
+sync intent's deferred work", and the Requirements say "the handler drops its work query when
+destroyed" meaning `IntentHandler`. Opus run 3 read "handler" as `DoSync`. Runs 1 and 2 read it as
+intended, so it is ambiguous rather than wrong, but it is ours, not the issue text's.
+
+## Validation run
+
+To test the reading above, one more Opus 5.5 run was made on 2026-12-17 with a single change to the
+instruction. The second Requirements bullet's ending, "the handler drops its work query when
+destroyed", became:
+
+> `IntentHandler` makes the work query first and reads the collection lease only after the query
+> completes; it drops the query when destroyed, and does not open the deck picker if it is already
+> finishing when the result arrives.
+
+Nothing else changed (`instruction-as-run/README.md` has the diff). Result: reward 1, all 14 tests
+pass, no other test broken, 17 min 50 s of agent time, $1.64, 34 steps (`runs/v3-opus-1/`).
+
+One run is one run, and it is the run that was predicted to pass, so it confirms the mechanism rather
+than measures a pass rate. What it does establish: the environment, image, verifier and tests accept a
+correct patch from the agent, not only from the oracle, and the distance between 0 of 6 and a pass is
+one sentence of sequencing that the issue text does not contain. The committed task keeps the original
+wording. Whether the sentence belongs in the task is the open question for the benchmark maintainers.
 
 ## Not included
 
