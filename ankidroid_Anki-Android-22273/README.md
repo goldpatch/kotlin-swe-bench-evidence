@@ -8,8 +8,8 @@ open, and to follow server-decided full syncs in the background. The grader is t
 tests, unchanged.
 
 Six agent runs on the task scored 0 of 1. This folder has the complete record of each run so that the
-reason can be checked rather than taken on trust. A seventh run, made on 2026-12-17 on a modified
-wording to test the explanation below, scored 1; it is reported separately and is not a run of the
+reason can be checked rather than taken on trust. Three more runs, made on 2026-12-17 on a modified wording to test
+the explanation below, scored 1, 1 and 1; they are reported separately and are not runs of the
 committed task.
 
 All runs were made with Harbor, the task's Docker image
@@ -32,6 +32,8 @@ budget cap; no run reached the cap.
 | opus-2 | 0 | 12/14 | 3951 | 2 | 26 min 38 s | 48 | $2.45 |  | 49 min 56 s |
 | opus-3 | 0 | 9/14 | 3944 | 5 | 20 min 21 s | 41 | $2.57 |  | 43 min 59 s |
 | v3-opus-1 (modified wording) | 1 | 14/14 | 3952 | 0 | 17 min 50 s | 34 | $1.64 |  | 38 min 12 s |
+| v3-opus-2 (modified wording) | 1 | 14/14 | 3952 | 0 | 20 min 51 s | 37 | $2.34 |  | 29 min 38 s |
+| v3-opus-3 (modified wording) | 1 | 14/14 | 3950 | 0 | 24 min 28 s | 40 | $2.68 |  | 29 min 53 s |
 
 "JUnit cases" is the number of test cases in the verifier's merged `all-testsuites.xml` (116 of them are
 skipped in every run). Gradle's own summary line counts 3,638 completed tests; both numbers are in each
@@ -46,8 +48,9 @@ task test are replaced by the task's version before the tests run (`tests/test.s
   Interface section (`instruction-as-run/sonnet-runs.md`).
 - **opus-1..3**: Claude Code with Opus 5.5, on the committed wording (`instruction-as-run/opus-runs.md`,
   identical to the task's `instruction.md`).
-- **v3-opus-1**: Claude Code with Opus 5.5, on the committed wording with one Requirements bullet changed
-  (`instruction-as-run/opus-v3-run.md`). Made after the analysis below, to test it. Not the committed task.
+- **v3-opus-1..3**: Claude Code with Opus 5.5, on the committed wording with one Requirements bullet
+  changed (`instruction-as-run/opus-v3-run.md`). Made after the analysis below, to test it. Not the
+  committed task.
 
 `tests-by-run.md` has the 14 tests against every run.
 
@@ -125,24 +128,26 @@ sync intent's deferred work", and the Requirements say "the handler drops its wo
 destroyed" meaning `IntentHandler`. Opus run 3 read "handler" as `DoSync`. Runs 1 and 2 read it as
 intended, so it is ambiguous rather than wrong, but it is ours, not the issue text's.
 
-## Validation run
+## Validation runs
 
-To test the reading above, one more Opus 5.5 run was made on 2026-12-17 with a single change to the
-instruction. The second Requirements bullet's ending, "the handler drops its work query when
+To test the reading above, three more Opus 5.5 runs were made on 2026-12-17 with a single change to
+the instruction. The second Requirements bullet's ending, "the handler drops its work query when
 destroyed", became:
 
 > `IntentHandler` makes the work query first and reads the collection lease only after the query
 > completes; it drops the query when destroyed, and does not open the deck picker if it is already
 > finishing when the result arrives.
 
-Nothing else changed (`instruction-as-run/README.md` has the diff). Result: reward 1, all 14 tests
-pass, no other test broken, 17 min 50 s of agent time, $1.64, 34 steps (`runs/v3-opus-1/`).
+Nothing else changed (`instruction-as-run/README.md` has the diff). Result: 3 of 3 pass. Every run
+passes all 14 tests and breaks nothing else, in 18 to 24 minutes of agent time and $1.64 to $2.68
+(`runs/v3-opus-1/`, `v3-opus-2/`, `v3-opus-3/`). The same model on the committed wording: 0 of 3.
 
-One run is one run, and it is the run that was predicted to pass, so it confirms the mechanism rather
-than measures a pass rate. What it does establish: the environment, image, verifier and tests accept a
-correct patch from the agent, not only from the oracle, and the distance between 0 of 6 and a pass is
-one sentence of sequencing that the issue text does not contain. The committed task keeps the original
-wording. Whether the sentence belongs in the task is the open question for the benchmark maintainers.
+The runs were made to test the explanation, so they confirm the mechanism rather than measure the
+task's difficulty in general. What they establish: the environment, image, verifier and tests accept a
+correct patch from the agent, not only from the oracle; the result is stable across three runs; and the
+distance between 0 of 6 and a pass is one sentence of sequencing that the issue text does not contain.
+The committed task keeps the original wording. Whether the sentence belongs in the task is the open
+question for the benchmark maintainers.
 
 ## Not included
 

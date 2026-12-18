@@ -4,7 +4,7 @@ Three wordings were run.
 
 - `sonnet-runs.md`: the earlier wording, no Interface section (Sonnet 5.5 runs 1 to 3).
 - `opus-runs.md`: the committed wording, identical to the task's `instruction.md` (Opus 5.5 runs 1 to 3).
-- `opus-v3-run.md`: the committed wording with one Requirements bullet changed, used for the single validation run `v3-opus-1` on 2026-12-17. It is not the committed task.
+- `opus-v3-run.md`: the committed wording with one Requirements bullet changed, used for the three validation runs `v3-opus-1` to `v3-opus-3` on 2026-12-17. It is not the committed task.
 
 Earlier wording to committed wording:
 

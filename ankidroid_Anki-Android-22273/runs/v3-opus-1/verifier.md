@@ -1,6 +1,6 @@
 # Verifier result — v3-opus-1
 
-Claude Code, Opus 5.5, validation run on the modified wording (one Requirements bullet changed, see instruction-as-run/)
+Claude Code, Opus 5.5, validation run 1 on the modified wording (one Requirements bullet changed, see instruction-as-run/)
 
 - Reward: **1**
 - Verifier wall time: 38 min 12 s

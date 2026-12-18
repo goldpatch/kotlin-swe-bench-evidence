@@ -1,6 +1,6 @@
 # ankidroid_Anki-Android-22273 — v3-opus-1
 
-Claude Code, Opus 5.5, validation run on the modified wording (one Requirements bullet changed, see instruction-as-run/)
+Claude Code, Opus 5.5, validation run 1 on the modified wording (one Requirements bullet changed, see instruction-as-run/)
 
 - Agent: claude-code 2.1.351, model `claude-opus-5-5`
 - Agent wall time: 17 min 50 s
