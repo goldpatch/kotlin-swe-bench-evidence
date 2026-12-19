@@ -1,4 +1,4 @@
-<!-- The instruction for the validation runs v3-opus-1 to v3-opus-3 (2026-12-17). Differs from the committed instruction in one Requirements bullet; the diff is in README.md here. -->
+<!-- The instruction for the validation runs v3-opus-1 to v3-opus-3 and v3-sonnet-1 (2026-12-17 and 18). Differs from the committed instruction in one Requirements bullet; the diff is in README.md here. -->
 
 # Implement the issue(s) in ankidroid/Anki-Android:
 

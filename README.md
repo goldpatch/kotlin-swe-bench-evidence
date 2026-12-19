@@ -7,7 +7,7 @@ the agent did instead of relying on a summary.
 
 | Task | Runs | Folder |
 |---|---|---|
-| `ankidroid_Anki-Android-22273` | nop, 2 oracle, 3 Sonnet 5.5, 3 Opus 5.5, plus 3 Opus 5.5 validation runs on a modified wording | [ankidroid_Anki-Android-22273/](ankidroid_Anki-Android-22273/) |
+| `ankidroid_Anki-Android-22273` | nop, 2 oracle, 3 Sonnet 5.5, 3 Opus 5.5, plus 3 Opus 5.5 and 1 Sonnet 5.5 validation runs on a modified wording | [ankidroid_Anki-Android-22273/](ankidroid_Anki-Android-22273/) |
 
 Each task folder has a `README.md` with the summary and the reading of the runs, a `tests-by-run.md`
 matrix, and one folder per run with:
