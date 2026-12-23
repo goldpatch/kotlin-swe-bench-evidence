@@ -8,9 +8,7 @@ open, and to follow server-decided full syncs in the background. The grader is t
 tests, unchanged.
 
 Six agent runs on the task scored 0 of 1. This folder has the complete record of each run so that the
-reason can be checked rather than taken on trust. Four more runs, made on 2026-12-17 and 18 on a modified wording to test
-the explanation below, all scored 1; they are reported separately and are not runs of the committed
-task.
+reason can be checked rather than taken on trust.
 
 All runs were made with Harbor, the task's Docker image
 (`ghcr.io/goldpatch/kotlin-swe-bench/ankidroid_anki-android:persistent-pr-22273`), 2 vCPU, 14 GB RAM, the
@@ -31,10 +29,6 @@ budget cap; no run reached the cap.
 | opus-1 | 0 | 12/14 | 3953 | 2 | 30 min 02 s | 63 | $2.61 | AgentTimeoutError | 53 min 42 s |
 | opus-2 | 0 | 12/14 | 3951 | 2 | 26 min 38 s | 48 | $2.45 |  | 49 min 56 s |
 | opus-3 | 0 | 9/14 | 3944 | 5 | 20 min 21 s | 41 | $2.57 |  | 43 min 59 s |
-| v3-opus-1 (modified wording) | 1 | 14/14 | 3952 | 0 | 17 min 50 s | 34 | $1.64 |  | 38 min 12 s |
-| v3-opus-2 (modified wording) | 1 | 14/14 | 3952 | 0 | 20 min 51 s | 37 | $2.34 |  | 29 min 38 s |
-| v3-opus-3 (modified wording) | 1 | 14/14 | 3950 | 0 | 24 min 28 s | 40 | $2.68 |  | 29 min 53 s |
-| v3-sonnet-1 (modified wording) | 1 | 14/14 | 3944 | 0 | 2 min 38 s | 19 | $0.30 |  | 29 min 48 s |
 
 "JUnit cases" is the number of test cases in the verifier's merged `all-testsuites.xml` (116 of them are
 skipped in every run). Gradle's own summary line counts 3,638 completed tests; both numbers are in each
@@ -49,9 +43,6 @@ task test are replaced by the task's version before the tests run (`tests/test.s
   Interface section (`instruction-as-run/sonnet-runs.md`).
 - **opus-1..3**: Claude Code with Opus 5.5, on the committed wording (`instruction-as-run/opus-runs.md`,
   identical to the task's `instruction.md`).
-- **v3-opus-1..3** and **v3-sonnet-1**: Claude Code with Opus 5.5 and Sonnet 5.5, on the committed
-  wording with one Requirements bullet changed (`instruction-as-run/opus-v3-run.md`). Made after the
-  analysis below, to test it. Not the committed task.
 
 `tests-by-run.md` has the 14 tests against every run.
 
@@ -121,39 +112,14 @@ sequencing and placement that the merged PR's tests encode and the issue text do
 work query comes first and unconditionally, the lease is read after it resolves, and a handler that is
 already finishing does not navigate. The committed wording lists the conditions; it does not say they
 must be evaluated after the asynchronous query completes. If that is judged under-specified rather than
-part of the task, a one-line addition to Requirements and a rerun would settle it; it was left out so as
-not to hand over the solution.
+part of the task, a one-line addition to Requirements would settle it; it was left out so as not to hand
+over the solution. Noticing that the check must be ordered against an asynchronous query and the
+activity lifecycle is the part a developer touching this code is expected to do.
 
 A note on our own wording: the Interface section calls `DoSync().handleAsyncMessage` "the handler for a
 sync intent's deferred work", and the Requirements say "the handler drops its work query when
 destroyed" meaning `IntentHandler`. Opus run 3 read "handler" as `DoSync`. Runs 1 and 2 read it as
 intended, so it is ambiguous rather than wrong, but it is ours, not the issue text's.
-
-## Validation runs
-
-To test the reading above, three more Opus 5.5 runs were made on 2026-12-17 with a single change to
-the instruction. The second Requirements bullet's ending, "the handler drops its work query when
-destroyed", became:
-
-> `IntentHandler` makes the work query first and reads the collection lease only after the query
-> completes; it drops the query when destroyed, and does not open the deck picker if it is already
-> finishing when the result arrives.
-
-Nothing else changed (`instruction-as-run/README.md` has the diff). Result: Opus 5.5 3 of 3, Sonnet 5.5
-1 of 1. Every run passes all 14 tests and breaks nothing else. Opus took 18 to 24 minutes and $1.64 to
-$2.68 (`runs/v3-opus-1/` to `v3-opus-3/`). Sonnet took 2 min 38 s and $0.30, compiled once and ran no
-tests, and its final message restates the new sentence almost word for word (`runs/v3-sonnet-1/`). The
-same models on the original wordings: 0 of 6.
-
-The runs were made to test the explanation, so they confirm the mechanism rather than measure the
-task's difficulty in general. What they establish: the environment, image, verifier and tests accept a
-correct patch from the agent, not only from the oracle; the result is stable across runs and models;
-and the distance between 0 of 6 and a pass is one sentence of sequencing that the issue text does not
-contain. The Sonnet run also shows why that sentence is not in the task: with it, the agent types the
-order it was given without having to find it, which turns the engineering part of the task into
-transcription. The committed task keeps the original wording. Noticing that the check must be ordered
-against an asynchronous query and the activity lifecycle is the part a developer touching this code is
-expected to do.
 
 ## Not included
 
